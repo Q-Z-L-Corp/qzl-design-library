@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** One tab label and value. */
 export interface TabItem {
@@ -22,8 +22,8 @@ export interface TabsProps {
    * @param value Value belonging to the selected tab.
    */
   onValueChange: (value: string) => void;
-  /** Palette used for selected and unselected tabs. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for selected and unselected tabs. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the tab-list container. */
   style?: StyleProp<ViewStyle>;
 }
@@ -34,8 +34,8 @@ export interface TabsProps {
  * @example
  * <Tabs items={[{ value: 'details', label: 'Details' }]} value={tab} onValueChange={setTab} />
  */
-export function Tabs({ items, value, onValueChange, theme = 'light', style }: TabsProps) {
-  const colors = themes[theme];
+export function Tabs({ items, value, onValueChange, theme, style }: TabsProps) {
+  const colors = useThemeColors(theme);
   return (
     <View accessibilityRole="tablist" style={[{ flexDirection: 'row', flexWrap: 'wrap', gap: 4, padding: 4, borderRadius: 12, backgroundColor: colors.surfaceMuted }, style]}>
       {items.map((item) => {

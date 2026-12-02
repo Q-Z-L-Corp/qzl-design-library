@@ -7,6 +7,7 @@ const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = path.resolve(scriptDirectory, '../../..');
 const outputDirectory = path.join(repositoryRoot, 'apps/docs/app/generated');
 const categoryOrder = ['Actions', 'Forms', 'Selection', 'Feedback', 'Layout', 'Navigation', 'Overlays', 'Data display', 'Advanced'];
+const componentCatalogExclusions = new Set(['ThemeProvider']);
 
 const metadata = {
   Accordion: ['Layout', 'Disclose or collapse related content.'],
@@ -467,7 +468,7 @@ function getExportedComponents(program, entryPath, platform, packageName) {
   return checker.getExportsOfModule(entrySymbol).flatMap((exportSymbol) => {
     const target = exportSymbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exportSymbol) : exportSymbol;
     const declaration = target.declarations?.find((item) => ts.isFunctionDeclaration(item) && item.name?.text === exportSymbol.name);
-    if (!declaration || !/^[A-Z]/.test(exportSymbol.name)) return [];
+    if (!declaration || !/^[A-Z]/.test(exportSymbol.name) || componentCatalogExclusions.has(exportSymbol.name)) return [];
     return [{
       name: exportSymbol.name,
       api: serializeComponent(platform, packageName, declaration, checker)
@@ -649,6 +650,9 @@ function getCustomizationOverrides(componentName, api, platform) {
     if (value !== undefined) return { [property.name]: JSON.stringify(value) };
   }
 
+  if (platform === 'native' && api.props.some((property) => property.name === 'theme')) {
+    return { theme: JSON.stringify('dark') };
+  }
   if (componentName === 'Carousel' && api.props.some((property) => property.name === 'defaultIndex')) {
     return { defaultIndex: '1' };
   }

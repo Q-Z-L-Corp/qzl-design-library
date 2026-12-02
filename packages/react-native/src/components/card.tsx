@@ -1,14 +1,14 @@
 import React from 'react';
 import { View } from 'react-native';
 import type { ViewProps } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** Props for a themed content container. */
 export interface CardProps extends ViewProps {
   /** Adds platform elevation when true. @default true */
   elevated?: boolean;
-  /** Palette used for the border and surface. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for the border and surface. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
 }
 
 /**
@@ -17,8 +17,8 @@ export interface CardProps extends ViewProps {
  * @example
  * <Card><Text>Account details</Text></Card>
  */
-export function Card({ elevated = true, theme = 'light', style, ...props }: CardProps) {
-  const colors = themes[theme];
+export function Card({ elevated = true, theme, style, ...props }: CardProps) {
+  const colors = useThemeColors(theme);
 
   return (
     <View

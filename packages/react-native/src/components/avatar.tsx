@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Image, Text, View } from 'react-native';
 import type { ImageProps, StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /**
  * Props for a remote-image avatar with an initials fallback.
@@ -14,8 +14,8 @@ export interface AvatarProps extends Omit<ImageProps, 'source' | 'accessibilityL
   uri?: string;
   /** Preset circular diameter: 32, 40, or 56 logical pixels. @default 'md' */
   size?: 'sm' | 'md' | 'lg';
-  /** Palette used for the fallback background and initials. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for the fallback background and initials. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the circular outer container. */
   style?: StyleProp<ViewStyle>;
 }
@@ -30,9 +30,9 @@ function getInitials(name: string) {
  * @example
  * <Avatar name="Ada Lovelace" uri="https://example.com/ada.png" />
  */
-export function Avatar({ name, uri, size = 'md', theme = 'light', style, onError, ...props }: AvatarProps) {
+export function Avatar({ name, uri, size = 'md', theme, style, onError, ...props }: AvatarProps) {
   const [imageFailed, setImageFailed] = useState(false);
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
   const dimension = size === 'sm' ? 32 : size === 'lg' ? 56 : 40;
 
   return (

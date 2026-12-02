@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** Direction used to style and describe a metric's change. */
 export type MetricTrend = 'positive' | 'negative' | 'neutral';
@@ -20,8 +20,8 @@ export interface MetricCardProps {
   comparison?: string;
   /** Optional supporting text below the value. */
   description?: string;
-  /** Palette used for the card text and status color. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for the card text and status color. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the card container. */
   style?: StyleProp<ViewStyle>;
 }
@@ -32,8 +32,8 @@ export interface MetricCardProps {
  * @example
  * <MetricCard label="Monthly visits" value="24,815" change="+8.2%" trend="positive" comparison="vs. previous 30 days" />
  */
-export function MetricCard({ label, value, change, trend = 'neutral', comparison, description, theme = 'light', style }: MetricCardProps) {
-  const colors = themes[theme];
+export function MetricCard({ label, value, change, trend = 'neutral', comparison, description, theme, style }: MetricCardProps) {
+  const colors = useThemeColors(theme);
   const trendColor = trend === 'positive' ? colors.success : trend === 'negative' ? colors.danger : colors.textMuted;
 
   return (

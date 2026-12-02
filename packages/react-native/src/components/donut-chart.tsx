@@ -2,7 +2,7 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** One non-negative slice in a {@link DonutChart}. */
 export interface DonutChartDatum {
@@ -29,8 +29,8 @@ export interface DonutChartProps {
    * @default String
    */
   formatValue?: (value: number) => string;
-  /** Palette used for chart text and default slice colors. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for chart text and default slice colors. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the chart container. */
   style?: StyleProp<ViewStyle>;
 }
@@ -44,11 +44,11 @@ const circumference = 2 * Math.PI * radius;
  * @example
  * <DonutChart title="Visitors by device" data={[{ label: 'Desktop', value: 64 }, { label: 'Mobile', value: 36 }]} centerLabel="Visitors" />
  */
-export function DonutChart({ title, data, centerLabel, formatValue = String, theme = 'light', style }: DonutChartProps) {
+export function DonutChart({ title, data, centerLabel, formatValue = String, theme, style }: DonutChartProps) {
   if (data.some((datum) => !Number.isFinite(datum.value) || datum.value < 0)) {
     throw new RangeError('Donut chart values must be finite non-negative numbers.');
   }
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
   const seriesColors = [colors.primary, colors.accent, colors.success, colors.warning, colors.danger];
   const total = data.reduce((sum, datum) => sum + datum.value, 0);
   let offset = 0;

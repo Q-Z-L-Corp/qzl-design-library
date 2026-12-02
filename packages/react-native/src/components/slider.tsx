@@ -1,7 +1,7 @@
 import React from 'react';
 import NativeSlider from '@react-native-community/slider';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** Props for a controlled community slider. */
 export interface SliderProps {
@@ -25,8 +25,8 @@ export interface SliderProps {
   max?: number;
   /** Slider increment. @default 1 */
   step?: number;
-  /** Palette used for the track and thumb. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for the track and thumb. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the community slider. */
   style?: StyleProp<ViewStyle>;
 }
@@ -37,9 +37,9 @@ export interface SliderProps {
  * @example
  * <Slider label="Volume" value={volume} onValueChange={setVolume} onValueCommit={saveVolume} />
  */
-export function Slider({ label, value, onValueChange, onValueCommit, min = 0, max = 100, step = 1, theme = 'light', style }: SliderProps) {
+export function Slider({ label, value, onValueChange, onValueCommit, min = 0, max = 100, step = 1, theme, style }: SliderProps) {
   if (max <= min) throw new RangeError('Slider max must be greater than min.');
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
 
   return (
     <NativeSlider

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** One labeled choice in a radio group. */
 export interface RadioOption {
@@ -28,8 +28,8 @@ export interface RadioGroupProps {
    * @param value Value belonging to the selected option.
    */
   onValueChange: (value: string) => void;
-  /** Palette used for selected and unselected controls. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for selected and unselected controls. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the group container. */
   style?: StyleProp<ViewStyle>;
 }
@@ -40,8 +40,8 @@ export interface RadioGroupProps {
  * @example
  * <RadioGroup label="Plan" options={[{ value: 'basic', label: 'Basic' }]} value={plan} onValueChange={setPlan} />
  */
-export function RadioGroup({ label, options, value, onValueChange, theme = 'light', style }: RadioGroupProps) {
-  const colors = themes[theme];
+export function RadioGroup({ label, options, value, onValueChange, theme, style }: RadioGroupProps) {
+  const colors = useThemeColors(theme);
   return (
     <View accessibilityRole="radiogroup" accessibilityLabel={label} style={style}>
       {options.map((option) => {

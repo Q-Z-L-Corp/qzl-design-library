@@ -11,16 +11,17 @@ pnpm add @qzlcorp/tokens
 ```
 
 ```ts
-import { getThemeCssVariables, qzlTokens, themes } from '@qzlcorp/tokens';
+import { getThemeCssVariables, qzlTokens, reactNativeTokens, themes } from '@qzlcorp/tokens';
 
 const brandBlue = qzlTokens.colors.brand[500];
 const darkTheme = themes.dark;
+const nativeCardPadding = reactNativeTokens.spacing.md;
 const cssVariables = getThemeCssVariables('light', {
   '--qzl-primary': '#1b61f2'
 });
 ```
 
-The package exports immutable token objects and a typed helper that maps semantic theme values to CSS custom properties. Optional variable overrides take precedence over the selected theme.
+The package exports shared token objects, numeric React Native dimensions, and a typed helper that maps semantic theme values to CSS custom properties. Optional variable overrides take precedence over the selected theme. `qzlTokens` retains CSS-pixel strings; `reactNativeTokens` converts spacing, radius, and typography sizes to numbers suitable for React Native styles.
 
 ## License
 

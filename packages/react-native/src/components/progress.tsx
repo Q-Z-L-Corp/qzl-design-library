@@ -2,7 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { clamp } from '@qzlcorp/core';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** Props for a determinate or unset React Native progress indicator. */
 export interface ProgressProps {
@@ -14,8 +14,8 @@ export interface ProgressProps {
   max?: number;
   /** Accessible label describing the progress task. */
   label: string;
-  /** Palette used for the track and filled portion. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for the track and filled portion. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the outer progress track. */
   style?: StyleProp<ViewStyle>;
 }
@@ -26,9 +26,9 @@ export interface ProgressProps {
  * @example
  * <Progress label="Upload" value={uploaded} max={total} />
  */
-export function Progress({ value, min = 0, max = 100, label, theme = 'light', style }: ProgressProps) {
+export function Progress({ value, min = 0, max = 100, label, theme, style }: ProgressProps) {
   if (max <= min) throw new RangeError('Progress max must be greater than min.');
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
   const percentage = value === undefined ? 0 : clamp(((value - min) / (max - min)) * 100, 0, 100);
 
   return (

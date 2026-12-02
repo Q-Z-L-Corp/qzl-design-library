@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** One selectable entry in a navigation menu. */
 export interface NavigationMenuItem {
@@ -19,8 +19,8 @@ export interface NavigationMenuProps {
   items: NavigationMenuItem[];
   /** Accessible label for the list. */
   label: string;
-  /** Palette used for selected and unselected entries. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for selected and unselected entries. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the list container. */
   style?: StyleProp<ViewStyle>;
 }
@@ -31,8 +31,8 @@ export interface NavigationMenuProps {
  * @example
  * <NavigationMenu label="Settings" items={[{ label: 'Profile', current: true, onPress: showProfile }]} />
  */
-export function NavigationMenu({ items, label, theme = 'light', style }: NavigationMenuProps) {
-  const colors = themes[theme];
+export function NavigationMenu({ items, label, theme, style }: NavigationMenuProps) {
+  const colors = useThemeColors(theme);
   return (
     <View accessibilityRole="list" accessibilityLabel={label} style={style}>
       {items.map((item) => (

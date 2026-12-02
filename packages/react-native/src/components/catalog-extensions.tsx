@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import type { StyleProp, TextProps, TextStyle, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** Props for a horizontal or vertical divider. */
 export interface DividerProps {
@@ -9,8 +9,8 @@ export interface DividerProps {
   orientation?: 'horizontal' | 'vertical';
   /** Uses the `none` accessibility role instead of exposing a separator. @default false */
   decorative?: boolean;
-  /** Palette used for the separator color. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for the separator color. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the divider view. */
   style?: StyleProp<ViewStyle>;
 }
@@ -21,8 +21,8 @@ export interface DividerProps {
  * @example
  * <Divider orientation="horizontal" />
  */
-export function Divider({ orientation = 'horizontal', decorative = false, theme = 'light', style }: DividerProps) {
-  const colors = themes[theme];
+export function Divider({ orientation = 'horizontal', decorative = false, theme, style }: DividerProps) {
+  const colors = useThemeColors(theme);
   return (
     <View
       accessibilityRole={decorative ? 'none' : 'separator'}
@@ -42,8 +42,8 @@ export interface HelperTextProps {
   children: React.ReactNode;
   /** Uses danger coloring and a polite alert announcement. @default false */
   error?: boolean;
-  /** Palette used for normal helper text. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for normal helper text. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the React Native `Text` element. */
   style?: StyleProp<TextStyle>;
 }
@@ -54,8 +54,8 @@ export interface HelperTextProps {
  * @example
  * <HelperText error>Enter a valid email address.</HelperText>
  */
-export function HelperText({ children, error = false, theme = 'light', style }: HelperTextProps) {
-  const colors = themes[theme];
+export function HelperText({ children, error = false, theme, style }: HelperTextProps) {
+  const colors = useThemeColors(theme);
   return (
     <Text accessibilityRole={error ? 'alert' : 'text'} accessibilityLiveRegion={error ? 'polite' : 'none'} style={[{ color: error ? colors.danger : colors.textMuted, fontSize: 12, lineHeight: 18 }, style]}>
       {children}
@@ -72,8 +72,8 @@ export interface IndicatorProps {
   label: string;
   /** Status color. @default 'neutral' */
   status?: IndicatorStatus;
-  /** Palette used to resolve the status color. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used to resolve the status color. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the indicator row. */
   style?: StyleProp<ViewStyle>;
 }
@@ -84,8 +84,8 @@ export interface IndicatorProps {
  * @example
  * <Indicator label="Synced" status="success" />
  */
-export function Indicator({ label, status = 'neutral', theme = 'light', style }: IndicatorProps) {
-  const colors = themes[theme];
+export function Indicator({ label, status = 'neutral', theme, style }: IndicatorProps) {
+  const colors = useThemeColors(theme);
   const color = {
     neutral: colors.textMuted,
     info: colors.primary,
@@ -111,8 +111,8 @@ export interface TagProps {
   removeLabel?: string;
   /** Semantic color and surface treatment. @default 'neutral' */
   variant?: IndicatorStatus;
-  /** Palette used for tag colors. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for tag colors. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the outer tag container. */
   style?: StyleProp<ViewStyle>;
 }
@@ -123,8 +123,8 @@ export interface TagProps {
  * @example
  * <Tag variant="info" onRemove={removeFilter}>Unreviewed</Tag>
  */
-export function Tag({ children, onRemove, removeLabel = 'Remove tag', variant = 'neutral', theme = 'light', style }: TagProps) {
-  const colors = themes[theme];
+export function Tag({ children, onRemove, removeLabel = 'Remove tag', variant = 'neutral', theme, style }: TagProps) {
+  const colors = useThemeColors(theme);
   const color = {
     neutral: colors.textMuted,
     info: colors.primary,
@@ -158,8 +158,8 @@ export type TypographyVariant = 'display' | 'heading-1' | 'heading-2' | 'heading
 export interface TypographyProps extends TextProps {
   /** Font-size and weight preset. @default 'body' */
   variant?: TypographyVariant;
-  /** Palette used for text color. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for text color. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
 }
 
 const typographyStyles: Record<TypographyVariant, TextStyle> = {
@@ -178,8 +178,8 @@ const typographyStyles: Record<TypographyVariant, TextStyle> = {
  * @example
  * <Typography variant="heading-2">Account</Typography>
  */
-export function Typography({ variant = 'body', theme = 'light', accessibilityRole, style, ...props }: TypographyProps) {
-  const colors = themes[theme];
+export function Typography({ variant = 'body', theme, accessibilityRole, style, ...props }: TypographyProps) {
+  const colors = useThemeColors(theme);
   const isHeading = variant.startsWith('heading') || variant === 'display';
   return (
     <Text
@@ -204,8 +204,8 @@ export interface PipsProps {
   onIndexChange?: (index: number) => void;
   /** Accessible label prefix for the pip list and each pip. @default 'Choose item' */
   label?: string;
-  /** Palette used for selected and unselected pips. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for selected and unselected pips. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the pip list. */
   style?: StyleProp<ViewStyle>;
 }
@@ -216,10 +216,10 @@ export interface PipsProps {
  * @example
  * <Pips count={4} index={selectedIndex} onIndexChange={setSelectedIndex} />
  */
-export function Pips({ count, index, onIndexChange, label = 'Choose item', theme = 'light', style }: PipsProps) {
+export function Pips({ count, index, onIndexChange, label = 'Choose item', theme, style }: PipsProps) {
   if (!Number.isInteger(count) || count < 1) throw new RangeError('Pips count must be a positive integer.');
   if (!Number.isInteger(index) || index < 0 || index >= count) throw new RangeError('Pips index must be within count.');
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
   return (
     <View accessibilityRole="list" accessibilityLabel={label} style={[{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }, style]}>
       {Array.from({ length: count }, (_, item) => (
@@ -331,8 +331,8 @@ export interface CarouselProps {
    * @param controls Current slide state and navigation actions.
    */
   renderPagination?: (controls: CarouselControls) => React.ReactNode;
-  /** Palette used for navigation controls and pips. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for navigation controls and pips. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the outer carousel container. */
   style?: StyleProp<ViewStyle>;
 }
@@ -388,12 +388,12 @@ export function Carousel({
   loop = false,
   renderNavigation,
   renderPagination,
-  theme = 'light',
+  theme,
   style
 }: CarouselProps) {
   const [uncontrolledIndex, setUncontrolledIndex] = useState(defaultIndex);
   const currentIndex = index ?? uncontrolledIndex;
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
   if (slides.length === 0) throw new RangeError('Carousel requires at least one slide.');
   if (!Number.isInteger(currentIndex) || currentIndex < 0 || currentIndex >= slides.length) {
     throw new RangeError('Carousel index must be within the slides array.');
@@ -529,8 +529,8 @@ export interface SegmentedButtonsProps {
   onValueChange: (value: string) => void;
   /** Accessible label for the radio group. */
   label: string;
-  /** Palette used for selected and unselected options. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for selected and unselected options. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the radio-group container. */
   style?: StyleProp<ViewStyle>;
 }
@@ -541,8 +541,8 @@ export interface SegmentedButtonsProps {
  * @example
  * <SegmentedButtons label="View" options={[{ value: 'list', label: 'List' }]} value={view} onValueChange={setView} />
  */
-export function SegmentedButtons({ options, value, onValueChange, label, theme = 'light', style }: SegmentedButtonsProps) {
-  const colors = themes[theme];
+export function SegmentedButtons({ options, value, onValueChange, label, theme, style }: SegmentedButtonsProps) {
+  const colors = useThemeColors(theme);
   return (
     <View accessibilityRole="radiogroup" accessibilityLabel={label} style={[{ flexDirection: 'row', alignSelf: 'flex-start', gap: 3, padding: 4, borderRadius: 12, backgroundColor: colors.surfaceMuted }, style]}>
       {options.map((option) => (
@@ -579,8 +579,8 @@ export interface SelectCardProps {
   onValueChange: (value: string) => void;
   /** Accessible label for the radio group. */
   label: string;
-  /** Palette used for selected and unselected cards. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for selected and unselected cards. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the group container. */
   style?: StyleProp<ViewStyle>;
 }
@@ -591,8 +591,8 @@ export interface SelectCardProps {
  * @example
  * <SelectCard label="Delivery" options={[{ value: 'standard', title: 'Standard' }]} value={method} onValueChange={setMethod} />
  */
-export function SelectCard({ options, value, onValueChange, label, theme = 'light', style }: SelectCardProps) {
-  const colors = themes[theme];
+export function SelectCard({ options, value, onValueChange, label, theme, style }: SelectCardProps) {
+  const colors = useThemeColors(theme);
   return (
     <View accessibilityRole="radiogroup" accessibilityLabel={label} style={[{ gap: 8 }, style]}>
       {options.map((option) => {
@@ -622,8 +622,8 @@ export interface StarRatingProps {
   max?: number;
   /** Accessible label prefix. @default 'Rating' */
   label?: string;
-  /** Palette used for filled and empty stars. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for filled and empty stars. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the rating row. */
   style?: StyleProp<ViewStyle>;
 }
@@ -634,10 +634,10 @@ export interface StarRatingProps {
  * @example
  * <StarRating value={rating} onValueChange={setRating} />
  */
-export function StarRating({ value, onValueChange, max = 5, label = 'Rating', theme = 'light', style }: StarRatingProps) {
+export function StarRating({ value, onValueChange, max = 5, label = 'Rating', theme, style }: StarRatingProps) {
   if (!Number.isInteger(max) || max < 1) throw new RangeError('Star rating max must be a positive integer.');
   if (!Number.isInteger(value) || value < 0 || value > max) throw new RangeError('Star rating value must be within max.');
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
   return (
     <View accessibilityRole="radiogroup" accessibilityLabel={`${label}: ${value} of ${max}`} style={[{ flexDirection: 'row', alignItems: 'center' }, style]}>
       {Array.from({ length: max }, (_, index) => {
@@ -667,8 +667,8 @@ export interface SteppedProgressBarProps {
   activeStep: number;
   /** Accessible label for the progress list. @default 'Progress' */
   label?: string;
-  /** Palette used to distinguish completed/current and future steps. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used to distinguish completed/current and future steps. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the component's outer container. */
   style?: StyleProp<ViewStyle>;
 }
@@ -680,9 +680,9 @@ export interface SteppedProgressBarProps {
  * @example
  * <SteppedProgressBar steps={[{ label: 'Details' }, { label: 'Review' }]} activeStep={0} />
  */
-export function SteppedProgressBar({ steps, activeStep, label = 'Progress', theme = 'light', style }: SteppedProgressBarProps) {
+export function SteppedProgressBar({ steps, activeStep, label = 'Progress', theme, style }: SteppedProgressBarProps) {
   if (steps.length === 0 || !Number.isInteger(activeStep) || activeStep < 0 || activeStep >= steps.length) throw new RangeError('Stepped progress requires a valid active step.');
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
   return (
     <View accessibilityRole="list" accessibilityLabel={label} style={[{ gap: 10 }, style]}>
       <View style={{ flexDirection: 'row', gap: 4 }}>
@@ -731,10 +731,10 @@ export function Stepper({
   label = 'Setup steps',
   backLabel = 'Back',
   continueLabel = 'Continue',
-  theme = 'light',
+  theme,
   style
 }: StepperProps) {
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
   if (steps.length === 0 || !Number.isInteger(activeStep) || activeStep < 0 || activeStep >= steps.length) throw new RangeError('Stepper requires a valid active step.');
   return (
     <View style={style}>
@@ -763,8 +763,8 @@ export interface FileUploadInputProps {
   helperText?: string;
   /** Disables the pressable. @default false */
   disabled?: boolean;
-  /** Palette used for button and file-name text. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for button and file-name text. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the wrapper. */
   style?: StyleProp<ViewStyle>;
 }
@@ -775,8 +775,8 @@ export interface FileUploadInputProps {
  * @example
  * <FileUploadInput label="Choose documents" onPress={openDocumentPicker} selectedFiles={fileNames} />
  */
-export function FileUploadInput({ label, onPress, selectedFiles = [], helperText, disabled = false, theme = 'light', style }: FileUploadInputProps) {
-  const colors = themes[theme];
+export function FileUploadInput({ label, onPress, selectedFiles = [], helperText, disabled = false, theme, style }: FileUploadInputProps) {
+  const colors = useThemeColors(theme);
   return (
     <View style={style}>
       <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 14, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.border, borderRadius: 12, opacity: disabled ? 0.5 : 1 }}>
@@ -796,8 +796,8 @@ export interface PopoverProps {
   children: React.ReactNode;
   /** Accessible label for the open summary panel. @default 'More information' */
   label?: string;
-  /** Palette used for the trigger and panel. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for the trigger and panel. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the wrapper. */
   style?: StyleProp<ViewStyle>;
 }
@@ -808,9 +808,9 @@ export interface PopoverProps {
  * @example
  * <Popover trigger="Details"><Text>Additional information.</Text></Popover>
  */
-export function Popover({ trigger, children, label = 'More information', theme = 'light', style }: PopoverProps) {
+export function Popover({ trigger, children, label = 'More information', theme, style }: PopoverProps) {
   const [open, setOpen] = useState(false);
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
   return (
     <View style={style}>
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} accessibilityLabel={trigger} onPress={() => setOpen(!open)} style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}>
@@ -836,14 +836,14 @@ export interface SheetProps {
   description?: string;
   /** Sheet body content. */
   children: React.ReactNode;
-  /** Palette used for the panel and text. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for the panel and text. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the modal panel. */
   contentStyle?: StyleProp<ViewStyle>;
 }
 
-function Sheet({ open, onOpenChange, title, description, children, theme = 'light', contentStyle, position }: SheetProps & { position: 'bottom' | 'side' }) {
-  const colors = themes[theme];
+function Sheet({ open, onOpenChange, title, description, children, theme, contentStyle, position }: SheetProps & { position: 'bottom' | 'side' }) {
+  const colors = useThemeColors(theme);
   const alignment = position === 'bottom'
     ? { justifyContent: 'flex-end' as const }
     : { justifyContent: 'flex-end' as const, flexDirection: 'row' as const };

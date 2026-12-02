@@ -5,13 +5,19 @@ import path from 'node:path';
 import test from 'node:test';
 
 const docsDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const repositoryRoot = path.resolve(docsDirectory, '../..');
 const registry = JSON.parse(await readFile(path.join(docsDirectory, 'app/generated/component-registry.json'), 'utf8'));
 
-test('registry covers all public component exports and the optional Expo entry', () => {
+test('registry covers catalog exports and stays synchronized with package versions', async () => {
+  const webPackage = JSON.parse(await readFile(path.join(repositoryRoot, 'packages/react/package.json'), 'utf8'));
+  const nativePackage = JSON.parse(await readFile(path.join(repositoryRoot, 'packages/react-native/package.json'), 'utf8'));
   assert.equal(registry.packages.web.componentCount, 51);
   assert.equal(registry.packages.native.componentCount, 48);
+  assert.equal(registry.packages.web.version, webPackage.version);
+  assert.equal(registry.packages.native.version, nativePackage.version);
   assert.equal(registry.components.filter((component) => component.platforms.web).length, 51);
   assert.equal(registry.components.filter((component) => component.platforms.native).length, 48);
+  assert.ok(!registry.components.some((component) => component.name === 'ThemeProvider'));
   assert.deepEqual(registry.packages.optionalNativeComponents, [{ name: 'QrScanner', optionalDependencies: ['expo-camera'] }]);
   assert.ok(registry.components.find((component) => component.name === 'QrScanner').platforms.nativeOptional);
 });

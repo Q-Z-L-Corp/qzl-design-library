@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { getThemeCssVariables, qzlTokens, themes } from '../dist/index.js';
+import { getThemeCssVariables, qzlTokens, reactNativeTokens, themes } from '../dist/index.js';
 
 function luminance(color) {
   const channels = [1, 3, 5].map((offset) => Number.parseInt(color.slice(offset, offset + 2), 16) / 255);
@@ -19,6 +19,13 @@ test('semantic CSS variables match the selected light and dark themes', () => {
   assert.equal(getThemeCssVariables('light')['--qzl-primary'], themes.light.primary);
   assert.equal(getThemeCssVariables('dark')['--qzl-background'], themes.dark.background);
   assert.notEqual(getThemeCssVariables('light')['--qzl-text'], getThemeCssVariables('dark')['--qzl-text']);
+});
+
+test('React Native dimensions use numeric values derived from CSS-pixel tokens', () => {
+  assert.equal(reactNativeTokens.spacing.md, Number.parseFloat(qzlTokens.spacing.md));
+  assert.equal(reactNativeTokens.radius.lg, Number.parseFloat(qzlTokens.radius.lg));
+  assert.equal(reactNativeTokens.typography.sizes['2xl'], Number.parseFloat(qzlTokens.typography.sizes['2xl']));
+  assert.equal(typeof reactNativeTokens.spacing.md, 'number');
 });
 
 test('semantic CSS variable overrides take precedence without dropping theme defaults', () => {

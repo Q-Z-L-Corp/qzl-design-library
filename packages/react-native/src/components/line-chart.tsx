@@ -2,7 +2,7 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import Svg, { Circle, Line as SvgLine, Polyline, Text as SvgText } from 'react-native-svg';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** One named line whose values align with the chart's labels. */
 export interface LineChartSeries {
@@ -29,8 +29,8 @@ export interface LineChartProps {
    * @default String
    */
   formatValue?: (value: number) => string;
-  /** Palette used for chart text, grid lines, and default series colors. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for chart text, grid lines, and default series colors. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the chart container. */
   style?: StyleProp<ViewStyle>;
 }
@@ -45,7 +45,7 @@ const plot = { left: 40, right: 8, top: 12, bottom: 34 };
  * @example
  * <LineChart title="Weekly visits" labels={['Mon', 'Tue', 'Wed']} series={[{ label: 'Visits', values: [120, 156, 142] }]} />
  */
-export function LineChart({ title, labels, series, formatValue = String, theme = 'light', style }: LineChartProps) {
+export function LineChart({ title, labels, series, formatValue = String, theme, style }: LineChartProps) {
   for (const item of series) {
     if (!item.label) throw new TypeError('Line chart series labels must not be empty.');
     if (item.values.length !== labels.length) throw new RangeError('Each line chart series must have one value per label.');
@@ -53,7 +53,7 @@ export function LineChart({ title, labels, series, formatValue = String, theme =
   }
   if (new Set(series.map((item) => item.label)).size !== series.length) throw new TypeError('Line chart series labels must be unique.');
 
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
   const seriesColors = [colors.primary, colors.accent, colors.success, colors.warning, colors.danger];
   const allValues = series.flatMap((item) => item.values);
   const min = Math.min(0, ...allValues);

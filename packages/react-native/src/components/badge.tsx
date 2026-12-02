@@ -1,14 +1,14 @@
 import React from 'react';
 import { Text } from 'react-native';
 import type { TextProps } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** Props for a compact themed text badge. */
 export interface BadgeProps extends TextProps {
   /** Semantic color and background treatment. @default 'primary' */
   variant?: 'primary' | 'neutral' | 'success' | 'warning' | 'danger';
-  /** Palette used to resolve the badge colors. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used to resolve the badge colors. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
 }
 
 /**
@@ -17,8 +17,8 @@ export interface BadgeProps extends TextProps {
  * @example
  * <Badge variant="success">Available</Badge>
  */
-export function Badge({ variant = 'primary', theme = 'light', style, ...props }: BadgeProps) {
-  const colors = themes[theme];
+export function Badge({ variant = 'primary', theme, style, ...props }: BadgeProps) {
+  const colors = useThemeColors(theme);
   const foreground = {
     primary: colors.primary,
     neutral: colors.textMuted,

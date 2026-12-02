@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** One action in a dropdown menu. */
 export interface DropdownMenuItem {
@@ -21,8 +21,8 @@ export interface DropdownMenuProps {
   label: string;
   /** Menu items displayed when the trigger is pressed. */
   items: DropdownMenuItem[];
-  /** Palette used for trigger and menu surfaces. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for trigger and menu surfaces. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the wrapper. */
   style?: StyleProp<ViewStyle>;
 }
@@ -33,9 +33,9 @@ export interface DropdownMenuProps {
  * @example
  * <DropdownMenu label="More" items={[{ label: 'Refresh', onSelect: refresh }]} />
  */
-export function DropdownMenu({ label, items, theme = 'light', style }: DropdownMenuProps) {
+export function DropdownMenu({ label, items, theme, style }: DropdownMenuProps) {
   const [open, setOpen] = useState(false);
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
 
   return (
     <View style={style}>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** One labeled numeric value rendered as a bar by {@link BarChart}. */
 export interface BarChartDatum {
@@ -50,8 +50,8 @@ export interface BarChartProps {
    * @default String
    */
   formatValue?: (value: number) => string;
-  /** Palette used for chart text, tracks, and default bars. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for chart text, tracks, and default bars. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the chart container. */
   style?: StyleProp<ViewStyle>;
 }
@@ -72,7 +72,7 @@ export function BarChart({
   orientation = 'horizontal',
   mode = 'grouped',
   formatValue = String,
-  theme = 'light',
+  theme,
   style
 }: BarChartProps) {
   if (series && series.length === 0) throw new RangeError('Bar chart series must contain at least one series.');
@@ -98,7 +98,7 @@ export function BarChart({
     throw new RangeError('Stacked bar chart values must be non-negative.');
   }
 
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
   const seriesColors = [colors.primary, colors.accent, colors.success, colors.warning, colors.danger];
   const allValues = valuesByDatum.flat();
   const min = Math.min(0, ...allValues);

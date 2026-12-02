@@ -20,4 +20,6 @@ test('all exported public APIs meet the source JSDoc standard', async () => {
   const publicApis = coverage.packages.flatMap((pkg) => pkg.publicApi);
   assert.ok(publicApis.some((api) => api.packageName === '@qzlcorp/core' && api.name === 'clamp'));
   assert.ok(publicApis.some((api) => api.packageName === '@qzlcorp/tokens' && api.name === 'ThemeCssVariables'));
+  assert.ok(publicApis.some((api) => api.packageName === '@qzlcorp/react-native' && api.name === 'ThemeProvider'));
+  assert.ok(publicApis.some((api) => api.packageName === '@qzlcorp/tokens' && api.name === 'reactNativeTokens'));
 });

@@ -45,10 +45,31 @@ import {
   Textarea,
   Toast,
   Tooltip,
-  Typography
+  Typography,
+  ThemeProvider,
+  createReactNativeTheme
 } from '@qzlcorp/react-native';
 
 describe('React Native components', () => {
+  it('inherits custom semantic colors and numeric tokens while allowing a component override', () => {
+    const palette = createReactNativeTheme('dark', { primary: '#965eff' });
+    render(
+      <ThemeProvider theme={palette}>
+        <Button title="Inherited accent" />
+        <Button title="Explicit light" theme="light" />
+        <Slider label="Accent volume" value={50} onValueChange={() => {}} />
+      </ThemeProvider>
+    );
+
+    expect(StyleSheet.flatten(screen.getByRole('button', { name: 'Inherited accent' }).props.style)).toMatchObject({
+      backgroundColor: '#965eff'
+    });
+    expect(StyleSheet.flatten(screen.getByRole('button', { name: 'Explicit light' }).props.style)).toMatchObject({
+      backgroundColor: '#1b61f2'
+    });
+    expect(screen.getByLabelText('Accent volume').props.minimumTrackTintColor).toBe('#965eff');
+  });
+
   it('exposes an accessible action and disabled state', () => {
     const onPress = jest.fn();
     render(<Button title="Continue" onPress={onPress} />);

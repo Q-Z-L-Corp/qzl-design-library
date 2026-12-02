@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** Props for a press-to-reveal help message. */
 export interface TooltipProps {
@@ -9,8 +9,8 @@ export interface TooltipProps {
   content: string;
   /** Content displayed beside the help trigger. */
   children: React.ReactNode;
-  /** Palette used for the help affordance and message. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for the help affordance and message. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the outer container. */
   style?: StyleProp<ViewStyle>;
 }
@@ -21,9 +21,9 @@ export interface TooltipProps {
  * @example
  * <Tooltip content="Use at least eight characters."><Text>Password</Text></Tooltip>
  */
-export function Tooltip({ content, children, theme = 'light', style }: TooltipProps) {
+export function Tooltip({ content, children, theme, style }: TooltipProps) {
   const [visible, setVisible] = useState(false);
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
   return (
     <View style={style}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>

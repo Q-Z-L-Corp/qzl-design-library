@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, Text } from 'react-native';
 import type { PressableProps, StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** Props for an icon-only React Native pressable. */
 export interface IconButtonProps extends Omit<PressableProps, 'children' | 'style'> {
@@ -11,8 +11,8 @@ export interface IconButtonProps extends Omit<PressableProps, 'children' | 'styl
   children: React.ReactNode;
   /** Foreground color treatment. @default 'neutral' */
   variant?: 'neutral' | 'primary' | 'danger';
-  /** Palette used for button border and icon color. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for button border and icon color. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the pressable. */
   style?: StyleProp<ViewStyle>;
 }
@@ -23,8 +23,8 @@ export interface IconButtonProps extends Omit<PressableProps, 'children' | 'styl
  * @example
  * <IconButton label="Add item" onPress={addItem}>＋</IconButton>
  */
-export function IconButton({ label, children, variant = 'neutral', theme = 'light', style, ...props }: IconButtonProps) {
-  const colors = themes[theme];
+export function IconButton({ label, children, variant = 'neutral', theme, style, ...props }: IconButtonProps) {
+  const colors = useThemeColors(theme);
   const color = variant === 'primary' ? colors.primary : variant === 'danger' ? colors.danger : colors.text;
   return (
     <Pressable

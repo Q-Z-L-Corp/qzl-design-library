@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import type { PressableProps, StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** Props for the controlled or locally toggled accordion row. */
 export interface AccordionProps extends Omit<PressableProps, 'children' | 'style'> {
@@ -16,8 +16,8 @@ export interface AccordionProps extends Omit<PressableProps, 'children' | 'style
    * @param open Whether the accordion should be expanded.
    */
   onOpenChange?: (open: boolean) => void;
-  /** Palette used for row text and divider. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for row text and divider. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Content rendered below the title while expanded. */
   children: React.ReactNode;
   /** Style applied to the outer row container. */
@@ -30,10 +30,10 @@ export interface AccordionProps extends Omit<PressableProps, 'children' | 'style
  * @example
  * <Accordion title="Shipping" defaultOpen>Delivery takes 3–5 days.</Accordion>
  */
-export function Accordion({ title, open, defaultOpen = false, onOpenChange, onPress, theme = 'light', children, style, ...props }: AccordionProps) {
+export function Accordion({ title, open, defaultOpen = false, onOpenChange, onPress, theme, children, style, ...props }: AccordionProps) {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const expanded = open ?? uncontrolledOpen;
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
 
   function toggle() {
     const nextOpen = !expanded;

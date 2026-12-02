@@ -1,14 +1,14 @@
 import React from 'react';
 import { View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** Props for an accessibility-hidden loading placeholder. */
 export interface SkeletonProps {
   /** Renders a 40-by-40 circular placeholder instead of the full-width bar. @default false */
   circle?: boolean;
-  /** Palette used for the placeholder surface. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for the placeholder surface. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the placeholder view. */
   style?: StyleProp<ViewStyle>;
 }
@@ -20,8 +20,8 @@ export interface SkeletonProps {
  * <Skeleton />
  * <Skeleton circle />
  */
-export function Skeleton({ circle = false, theme = 'light', style }: SkeletonProps) {
-  const colors = themes[theme];
+export function Skeleton({ circle = false, theme, style }: SkeletonProps) {
+  const colors = useThemeColors(theme);
   return (
     <View
       accessibilityElementsHidden

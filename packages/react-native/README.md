@@ -16,6 +16,23 @@ pnpm add @qzlcorp/react-native @react-native-community/slider react-native-svg
 
 Components use React Native `View`, `Text`, `Pressable`, `TextInput`, and accessibility APIs. The chart components use `react-native-svg` for vector rendering. Props and behavior intentionally differ from the Web package where platform conventions require it. Install `@qzlcorp/tokens` directly when your application imports its APIs.
 
+Use `ThemeProvider` to set a light or dark theme for a component subtree. To align controls with an app-specific accent palette, create a complete palette from the built-in semantic values and override the colors you need. A component's `theme` prop can still override the provider for an individual control.
+
+```tsx
+import { createReactNativeTheme, Slider, ThemeProvider } from '@qzlcorp/react-native';
+import { reactNativeTokens } from '@qzlcorp/tokens';
+
+const appTheme = createReactNativeTheme('dark', { primary: '#965eff' });
+
+<ThemeProvider theme={appTheme}>
+  <Slider label="Volume" value={50} onValueChange={setVolume} />
+</ThemeProvider>;
+
+const cardPadding = reactNativeTokens.spacing.md;
+```
+
+`reactNativeTokens` exposes numeric React Native dimensions derived from the shared CSS-pixel spacing, radius, and typography-size tokens. The original `qzlTokens` values remain CSS strings for Web consumers.
+
 `FileUploadInput` delegates opening a document picker to the host app through `onPress`; provide the platform picker and pass selected names with `selectedFiles`. This avoids requiring a specific picker library.
 
 For the Expo QR scanner only, add `expo-camera` and import its separate entry:

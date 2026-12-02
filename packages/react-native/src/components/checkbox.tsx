@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import type { PressableProps, StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** Props for a controlled React Native checkbox row. */
 export interface CheckboxProps extends Omit<PressableProps, 'children' | 'style'> {
@@ -14,8 +14,8 @@ export interface CheckboxProps extends Omit<PressableProps, 'children' | 'style'
   onCheckedChange: (checked: boolean) => void;
   /** Visible label and accessibility label. */
   label: string;
-  /** Palette used for the check mark and control. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for the check mark and control. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the pressable row. */
   style?: StyleProp<ViewStyle>;
 }
@@ -26,8 +26,8 @@ export interface CheckboxProps extends Omit<PressableProps, 'children' | 'style'
  * @example
  * <Checkbox label="Remember me" checked={remember} onCheckedChange={setRemember} />
  */
-export function Checkbox({ checked, onCheckedChange, onPress, label, theme = 'light', disabled, style, ...props }: CheckboxProps) {
-  const colors = themes[theme];
+export function Checkbox({ checked, onCheckedChange, onPress, label, theme, disabled, style, ...props }: CheckboxProps) {
+  const colors = useThemeColors(theme);
   return (
     <Pressable
       accessibilityRole="checkbox"

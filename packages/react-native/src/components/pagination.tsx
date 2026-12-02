@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** Props for a controlled page selector. */
 export interface PaginationProps {
@@ -16,8 +16,8 @@ export interface PaginationProps {
   onPageChange: (page: number) => void;
   /** Accessible label announced by platform accessibility services. @default 'Pagination' */
   label?: string;
-  /** Palette used for page controls. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for page controls. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the control list. */
   style?: StyleProp<ViewStyle>;
 }
@@ -28,10 +28,10 @@ export interface PaginationProps {
  * @example
  * <Pagination page={page} pageCount={12} onPageChange={setPage} />
  */
-export function Pagination({ page, pageCount, onPageChange, label = 'Pagination', theme = 'light', style }: PaginationProps) {
+export function Pagination({ page, pageCount, onPageChange, label = 'Pagination', theme, style }: PaginationProps) {
   if (!Number.isInteger(pageCount) || pageCount < 1) throw new RangeError('Pagination pageCount must be a positive integer.');
   if (!Number.isInteger(page) || page < 1 || page > pageCount) throw new RangeError('Pagination page must be within pageCount.');
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
   const start = Math.max(1, Math.min(page - 2, pageCount - 4));
   const pages = Array.from({ length: Math.min(pageCount, 5) }, (_, index) => start + index);
 

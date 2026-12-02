@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** One label in a breadcrumb trail. */
 export interface BreadcrumbItem {
@@ -17,8 +17,8 @@ export interface BreadcrumbsProps {
   items: BreadcrumbItem[];
   /** Accessible label for the list. @default 'Breadcrumb' */
   label?: string;
-  /** Palette used for current, linked, and separator text. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for current, linked, and separator text. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the list container. */
   style?: StyleProp<ViewStyle>;
 }
@@ -29,8 +29,8 @@ export interface BreadcrumbsProps {
  * @example
  * <Breadcrumbs items={[{ label: 'Home', onPress: goHome }, { label: 'Library' }]} />
  */
-export function Breadcrumbs({ items, label = 'Breadcrumb', theme = 'light', style }: BreadcrumbsProps) {
-  const colors = themes[theme];
+export function Breadcrumbs({ items, label = 'Breadcrumb', theme, style }: BreadcrumbsProps) {
+  const colors = useThemeColors(theme);
   return (
     <View accessibilityRole="list" accessibilityLabel={label} style={[{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' }, style]}>
       {items.map((item, index) => {

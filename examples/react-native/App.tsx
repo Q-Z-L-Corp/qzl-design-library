@@ -10,6 +10,7 @@ import {
   Button,
   Carousel,
   Card,
+  createReactNativeTheme,
   DataTable,
   Divider,
   DonutChart,
@@ -27,12 +28,13 @@ import {
   StarRating,
   SteppedProgressBar,
   Stepper,
+  ThemeProvider,
   Switch,
   Tag,
   Typography
 } from '@qzlcorp/react-native';
 import { QrScanner } from '@qzlcorp/react-native/expo/qr-scanner';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { qzlTokens, reactNativeTokens, type ThemeName } from '@qzlcorp/tokens';
 
 const linkRows = [
   { destination: 'example.com/spring', clicks: 1248 },
@@ -66,11 +68,25 @@ export default function App() {
   const [selectedFiles, setSelectedFiles] = useState<string[]>([]);
   const [bottomSheetOpen, setBottomSheetOpen] = useState(false);
   const [sideSheetOpen, setSideSheetOpen] = useState(false);
-  const colors = themes[theme];
+  const colors = createReactNativeTheme(theme, theme === 'light'
+    ? {
+        primary: qzlTokens.colors.violet[700],
+        primarySubtle: qzlTokens.colors.violet[50],
+        primaryBorder: qzlTokens.colors.violet[200],
+        accent: qzlTokens.colors.violet[500]
+      }
+    : {
+        primary: qzlTokens.colors.violet[400],
+        primaryForeground: '#07121d',
+        primarySubtle: qzlTokens.colors.violet[900],
+        primaryBorder: qzlTokens.colors.violet[700],
+        accent: qzlTokens.colors.violet[300]
+      });
   const setupSteps = [{ label: 'Profile' }, { label: 'Security' }, { label: 'Review' }];
 
   return (
-    <ScrollView contentContainerStyle={[styles.screen, { backgroundColor: colors.background }]}>
+    <ThemeProvider theme={colors}>
+      <ScrollView contentContainerStyle={[styles.screen, { backgroundColor: colors.background }]}>
       <StatusBar barStyle={theme === 'dark' ? 'light-content' : 'dark-content'} />
       <View style={styles.header}>
         <View>
@@ -81,21 +97,19 @@ export default function App() {
           title={theme === 'light' ? 'Dark mode' : 'Light mode'}
           variant="secondary"
           size="sm"
-          theme={theme}
           onPress={() => setTheme(theme === 'light' ? 'dark' : 'light')}
         />
       </View>
-      <Card theme={theme} style={styles.card}>
+      <Card style={styles.card}>
         <View style={styles.cardHeading}>
           <Text style={[styles.cardTitle, { color: colors.text }]}>Create a workspace</Text>
-          <Badge theme={theme} variant="success">Protected</Badge>
+          <Badge variant="success">Protected</Badge>
         </View>
         <Text style={[styles.description, { color: colors.textMuted }]}>
           Shared tokens, React Native controls, and accessible interactions.
         </Text>
         <Text style={[styles.label, { color: colors.text }]}>Workspace name</Text>
         <Input
-          theme={theme}
           value={projectName}
           onChangeText={setProjectName}
           placeholder="e.g. Product team"
@@ -112,21 +126,19 @@ export default function App() {
           <Switch
             checked={notifications}
             onCheckedChange={setNotifications}
-            theme={theme}
             accessibilityLabel="Email updates"
           />
         </View>
         <Button
           title="Create workspace"
-          theme={theme}
           disabled={!projectName.trim()}
           onPress={() => setMessage(`Workspace “${projectName.trim()}” is ready.`)}
         />
         {!!message && <Text accessibilityLiveRegion="polite" style={[styles.message, { color: colors.success }]}>{message}</Text>}
       </Card>
-        <Card theme={theme} style={styles.card}>
+        <Card style={styles.card}>
           <Text style={[styles.cardTitle, { color: colors.text }]}>Navigation & reporting</Text>
-          <Accordion title="Sharing guidance" theme={theme}>
+          <Accordion title="Sharing guidance">
             <Text style={{ color: colors.textMuted }}>Review destinations before you share a link.</Text>
           </Accordion>
           <DataTable
@@ -134,7 +146,6 @@ export default function App() {
             rows={linkRows}
             columns={linkColumns}
             getRowKey={(row) => row.destination}
-            theme={theme}
           />
           <BarChart
             title="Campaign clicks by channel"
@@ -146,16 +157,15 @@ export default function App() {
             ]}
             series={[{ key: 'organic', label: 'Organic' }, { key: 'referral', label: 'Referral' }]}
             formatValue={(value) => value.toLocaleString()}
-            theme={theme}
           />
         </Card>
-        <Card theme={theme} style={styles.card}>
-          <Typography variant="heading-2" theme={theme}>Performance overview</Typography>
+        <Card style={styles.card}>
+          <Typography variant="heading-2">Performance overview</Typography>
           <View style={{ flexDirection: 'row', gap: 10 }}>
-            <MetricCard label="Monthly visits" value="24.8k" change="+8.2%" trend="positive" comparison="vs. last month" theme={theme} style={{ flex: 1 }} />
-            <MetricCard label="Conversion rate" value="3.8%" change="+0.6 pp" trend="positive" comparison="vs. last month" theme={theme} style={{ flex: 1 }} />
+            <MetricCard label="Monthly visits" value="24.8k" change="+8.2%" trend="positive" comparison="vs. last month" style={{ flex: 1 }} />
+            <MetricCard label="Conversion rate" value="3.8%" change="+0.6 pp" trend="positive" comparison="vs. last month" style={{ flex: 1 }} />
           </View>
-          <AreaChart title="Visits by source" labels={chartLabels} series={visitsBySource} stacked theme={theme} />
+          <AreaChart title="Visits by source" labels={chartLabels} series={visitsBySource} stacked />
           <LineChart
             title="Visits and returning visits"
             labels={chartLabels}
@@ -163,25 +173,22 @@ export default function App() {
               { label: 'Visits', values: [510, 610, 640, 655, 720, 630, 735] },
               { label: 'Returning', values: [205, 244, 250, 278, 302, 260, 318] }
             ]}
-            theme={theme}
           />
           <DonutChart
             title="Visitors by device"
             centerLabel="Visitors"
             data={[{ label: 'Desktop', value: 1840 }, { label: 'Mobile', value: 2120 }, { label: 'Tablet', value: 355 }]}
             formatValue={(value) => value.toLocaleString()}
-            theme={theme}
           />
         </Card>
-        <Card theme={theme} style={styles.card}>
-          <Typography variant="heading-2" theme={theme}>More component patterns</Typography>
-          <Typography variant="body" theme={theme}>Shared patterns adapt to React Native controls and platform accessibility.</Typography>
-          <Divider theme={theme} />
-          <HelperText theme={theme}>This helper text stays close to the content it describes.</HelperText>
-          <Indicator label="All systems operational" status="success" theme={theme} />
-          <Tag variant="info" theme={theme}>Team workspace</Tag>
+        <Card style={styles.card}>
+          <Typography variant="heading-2">More component patterns</Typography>
+          <Typography variant="body">Shared patterns adapt to React Native controls and platform accessibility.</Typography>
+          <Divider />
+          <HelperText>This helper text stays close to the content it describes.</HelperText>
+          <Indicator label="All systems operational" status="success" />
+          <Tag variant="info">Team workspace</Tag>
           <Carousel
-            theme={theme}
             index={slideIndex}
             onIndexChange={setSlideIndex}
             navigation="arrows"
@@ -197,56 +204,54 @@ export default function App() {
             value={density}
             onValueChange={setDensity}
             options={[{ value: 'comfortable', label: 'Comfortable' }, { value: 'compact', label: 'Compact' }]}
-            theme={theme}
           />
           <SelectCard
             label="Workspace plan"
             value={plan}
             onValueChange={setPlan}
             options={[{ value: 'individual', title: 'Individual', description: 'For personal projects' }, { value: 'team', title: 'Team', description: 'For collaboration' }]}
-            theme={theme}
           />
-          <StarRating label="Satisfaction" value={rating} onValueChange={setRating} theme={theme} />
-          <SteppedProgressBar label="Project setup progress" steps={setupSteps} activeStep={activeStep} theme={theme} />
-          <Stepper label="Setup steps" steps={setupSteps} activeStep={activeStep} onStepChange={setActiveStep} theme={theme} />
+          <StarRating label="Satisfaction" value={rating} onValueChange={setRating} />
+          <SteppedProgressBar label="Project setup progress" steps={setupSteps} activeStep={activeStep} />
+          <Stepper label="Setup steps" steps={setupSteps} activeStep={activeStep} onStepChange={setActiveStep} />
           <FileUploadInput
             label="Simulate selecting a file"
             onPress={() => setSelectedFiles(['report.pdf'])}
             selectedFiles={selectedFiles}
             helperText="Demo only: connect a native document picker in your app."
-            theme={theme}
           />
-          <Popover trigger="What is this?" theme={theme}>
+          <Popover trigger="What is this?">
             <Text style={{ color: colors.text }}>Popover content stays near the control that explains it.</Text>
           </Popover>
           <View style={styles.settingRow}>
-            <Button title="Open bottom sheet" variant="secondary" theme={theme} onPress={() => setBottomSheetOpen(true)} />
-            <Button title="Open side sheet" variant="secondary" theme={theme} onPress={() => setSideSheetOpen(true)} />
+            <Button title="Open bottom sheet" variant="secondary" onPress={() => setBottomSheetOpen(true)} />
+            <Button title="Open side sheet" variant="secondary" onPress={() => setSideSheetOpen(true)} />
           </View>
-          <BottomSheet open={bottomSheetOpen} onOpenChange={setBottomSheetOpen} title="Share link" theme={theme}>
+          <BottomSheet open={bottomSheetOpen} onOpenChange={setBottomSheetOpen} title="Share link">
             <Text style={{ color: colors.text }}>Choose how you would like to share this link.</Text>
           </BottomSheet>
-          <SideSheet open={sideSheetOpen} onOpenChange={setSideSheetOpen} title="Workspace settings" theme={theme}>
+          <SideSheet open={sideSheetOpen} onOpenChange={setSideSheetOpen} title="Workspace settings">
             <Text style={{ color: colors.text }}>Manage preferences for this workspace.</Text>
           </SideSheet>
         </Card>
-        <Card theme={theme} style={styles.card}>
+        <Card style={styles.card}>
           <Text style={[styles.cardTitle, { color: colors.text }]}>Writing & scanning</Text>
-          <MarkdownEditor label="Campaign notes" value={notes} onValueChange={setNotes} preview theme={theme} />
-          <QrScanner onScan={setScannedValue} theme={theme} />
+          <MarkdownEditor label="Campaign notes" value={notes} onValueChange={setNotes} preview />
+          <QrScanner onScan={setScannedValue} />
           {scannedValue.length > 0 && (
-            <Alert variant="info" theme={theme}>
+            <Alert variant="info">
               Scanned value (not opened): {scannedValue}
             </Alert>
           )}
         </Card>
-      <Text style={[styles.footer, { color: colors.textSoft }]}>React Native · 48 shared components for iOS and Android</Text>
-    </ScrollView>
+        <Text style={[styles.footer, { color: colors.textSoft }]}>React Native · 48 shared components for iOS and Android</Text>
+      </ScrollView>
+    </ThemeProvider>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flexGrow: 1, paddingHorizontal: 20, paddingTop: 64, paddingBottom: 28, gap: 12 },
+  screen: { flexGrow: 1, paddingHorizontal: reactNativeTokens.spacing.lg, paddingTop: 64, paddingBottom: 28, gap: reactNativeTokens.spacing.sm },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 25 },
   eyebrow: { marginBottom: 6, fontSize: 10, fontWeight: '700', letterSpacing: 1.1 },
   title: { fontSize: 25, fontWeight: '700', letterSpacing: -0.5 },

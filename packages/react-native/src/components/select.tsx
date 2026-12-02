@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** One option in the locally expanded select list. */
 export interface SelectOption {
@@ -28,8 +28,8 @@ export interface SelectProps {
   onValueChange: (value: string) => void;
   /** Trigger text used when `value` does not match an option. @default 'Choose an option' */
   placeholder?: string;
-  /** Palette used for the trigger and option list. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for the trigger and option list. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the outer wrapper. */
   style?: StyleProp<ViewStyle>;
 }
@@ -40,9 +40,9 @@ export interface SelectProps {
  * @example
  * <Select label="Country" options={countries} value={country} onValueChange={setCountry} />
  */
-export function Select({ label, options, value, onValueChange, placeholder = 'Choose an option', theme = 'light', style }: SelectProps) {
+export function Select({ label, options, value, onValueChange, placeholder = 'Choose an option', theme, style }: SelectProps) {
   const [open, setOpen] = useState(false);
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
   const selected = options.find((option) => option.value === value);
   return (
     <View style={style}>

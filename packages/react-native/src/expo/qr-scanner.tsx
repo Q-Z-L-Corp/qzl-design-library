@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { Pressable, Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** Props for the Expo Camera QR scanner subpath export. */
 export interface QrScannerProps {
@@ -13,8 +13,8 @@ export interface QrScannerProps {
   onScan: (value: string) => void;
   /** Accessible label for the camera preview. @default 'QR code scanner' */
   label?: string;
-  /** Palette used for the scanner controls and status text. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for the scanner controls and status text. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the scanner wrapper. */
   style?: StyleProp<ViewStyle>;
 }
@@ -26,11 +26,11 @@ export interface QrScannerProps {
  * @example
  * <QrScanner onScan={(value) => setScannedCode(value)} />
  */
-export function QrScanner({ onScan, label = 'QR code scanner', theme = 'light', style }: QrScannerProps) {
+export function QrScanner({ onScan, label = 'QR code scanner', theme, style }: QrScannerProps) {
   const [permission, requestPermission] = useCameraPermissions();
   const [scanning, setScanning] = useState(false);
   const [message, setMessage] = useState('Camera starts only when you choose to scan.');
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
 
   async function beginScan() {
     if (!permission?.granted) {

@@ -1,7 +1,7 @@
 import React from 'react';
 import { ActivityIndicator, Pressable, Text } from 'react-native';
 import type { PressableProps, StyleProp, TextStyle, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** Props for the themed React Native pressable button. */
 export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
@@ -13,8 +13,8 @@ export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> 
   size?: 'sm' | 'md' | 'lg';
   /** Shows an activity indicator and disables pressing. @default false */
   loading?: boolean;
-  /** Palette used for button colors. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for button colors. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the pressable. */
   style?: StyleProp<ViewStyle>;
   /** Additional style applied to the title. */
@@ -33,12 +33,12 @@ export function Button({
   size = 'md',
   loading = false,
   disabled = false,
-  theme = 'light',
+  theme,
   style,
   textStyle,
   ...props
 }: ButtonProps) {
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
   const isDisabled = disabled || loading;
   const primary = variant === 'primary';
   const danger = variant === 'danger';

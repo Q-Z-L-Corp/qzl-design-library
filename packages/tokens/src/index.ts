@@ -136,6 +136,30 @@ export const qzlTokens = {
   }
 };
 
+function toNativeUnits<T extends Record<string, string>>(values: T): { [K in keyof T]: number } {
+  return Object.fromEntries(
+    Object.entries(values).map(([name, value]) => [name, Number.parseFloat(value)])
+  ) as { [K in keyof T]: number };
+}
+
+/**
+ * React Native-friendly numeric dimensions derived from the shared CSS-pixel tokens.
+ * Colors and semantic themes remain available through `qzlTokens` and `themes`.
+ * @example
+ * ```ts
+ * import { reactNativeTokens } from '@qzlcorp/tokens';
+ *
+ * const cardPadding = reactNativeTokens.spacing.md;
+ * ```
+ */
+export const reactNativeTokens = {
+  radius: toNativeUnits(qzlTokens.radius),
+  spacing: toNativeUnits(qzlTokens.spacing),
+  typography: {
+    sizes: toNativeUnits(qzlTokens.typography.sizes)
+  }
+};
+
 /**
  * Named light and dark semantic color themes.
  * @example

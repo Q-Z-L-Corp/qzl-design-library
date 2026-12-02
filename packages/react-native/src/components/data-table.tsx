@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** Describes a table column and the functions used to render or sort its cells. */
 export interface DataTableColumn<Row> {
@@ -38,8 +38,8 @@ export interface DataTableProps<Row> {
   caption: string;
   /** Text shown when there are no rows. @default 'No results found.' */
   emptyMessage?: string;
-  /** Palette used for table text, borders, and header surface. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for table text, borders, and header surface. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the horizontal scroll view. */
   style?: StyleProp<ViewStyle>;
 }
@@ -60,9 +60,9 @@ interface SortState {
  *   getRowKey={(row) => row.name}
  * />
  */
-export function DataTable<Row>({ columns, rows, getRowKey, caption, emptyMessage = 'No results found.', theme = 'light', style }: DataTableProps<Row>) {
+export function DataTable<Row>({ columns, rows, getRowKey, caption, emptyMessage = 'No results found.', theme, style }: DataTableProps<Row>) {
   const [sort, setSort] = useState<SortState | null>(null);
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
   const sortedRows = useMemo(() => {
     if (!sort) return rows;
     const column = columns.find((item) => item.key === sort.columnKey);

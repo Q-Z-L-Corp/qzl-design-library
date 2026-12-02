@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** Props for a non-interactive, themed status message. */
 export interface AlertProps {
@@ -9,8 +9,8 @@ export interface AlertProps {
   children: React.ReactNode;
   /** Semantic color and React Native accessibility role. @default 'info' */
   variant?: 'info' | 'success' | 'warning' | 'danger';
-  /** Palette used for the message. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for the message. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the outer container. */
   style?: StyleProp<ViewStyle>;
 }
@@ -21,8 +21,8 @@ export interface AlertProps {
  * @example
  * <Alert variant="warning">Check the required fields before continuing.</Alert>
  */
-export function Alert({ children, variant = 'info', theme = 'light', style }: AlertProps) {
-  const colors = themes[theme];
+export function Alert({ children, variant = 'info', theme, style }: AlertProps) {
+  const colors = useThemeColors(theme);
   const palette = {
     info: { color: colors.primary, background: colors.primarySubtle, border: colors.primaryBorder },
     success: { color: colors.success, background: colors.successSubtle, border: colors.successBorder },

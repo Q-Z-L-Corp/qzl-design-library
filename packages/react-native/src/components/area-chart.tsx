@@ -2,7 +2,7 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import Svg, { Line as SvgLine, Path, Text as SvgText } from 'react-native-svg';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** One named area whose values align with the chart's labels. */
 export interface AreaChartSeries {
@@ -31,8 +31,8 @@ export interface AreaChartProps {
    * @default String
    */
   formatValue?: (value: number) => string;
-  /** Palette used for chart text, grid lines, and default series colors. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for chart text, grid lines, and default series colors. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the chart container. */
   style?: StyleProp<ViewStyle>;
 }
@@ -47,7 +47,7 @@ const plot = { left: 40, right: 8, top: 12, bottom: 34 };
  * @example
  * <AreaChart title="Cumulative visits" labels={['Mon', 'Tue', 'Wed']} series={[{ label: 'Visits', values: [120, 156, 142] }]} />
  */
-export function AreaChart({ title, labels, series, stacked = false, formatValue = String, theme = 'light', style }: AreaChartProps) {
+export function AreaChart({ title, labels, series, stacked = false, formatValue = String, theme, style }: AreaChartProps) {
   for (const item of series) {
     if (!item.label) throw new TypeError('Area chart series labels must not be empty.');
     if (item.values.length !== labels.length) throw new RangeError('Each area chart series must have one value per label.');
@@ -58,7 +58,7 @@ export function AreaChart({ title, labels, series, stacked = false, formatValue 
     throw new RangeError('Stacked area chart values must be non-negative.');
   }
 
-  const colors = themes[theme];
+  const colors = useThemeColors(theme);
   const seriesColors = [colors.primary, colors.accent, colors.success, colors.warning, colors.danger];
   const cumulative: number[][] = [];
   series.forEach((item, seriesIndex) => {

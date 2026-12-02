@@ -1,7 +1,7 @@
 import React from 'react';
 import { Modal, Pressable, Text, View } from 'react-native';
 import type { ModalProps, StyleProp, ViewStyle } from 'react-native';
-import { themes, type ThemeName } from '@qzlcorp/tokens';
+import { useThemeColors, type ReactNativeTheme } from '../theme.js';
 
 /** Props for a controlled React Native modal dialog. */
 export interface DialogProps extends Omit<ModalProps, 'visible' | 'onRequestClose' | 'children'> {
@@ -18,8 +18,8 @@ export interface DialogProps extends Omit<ModalProps, 'visible' | 'onRequestClos
   description?: string;
   /** Dialog body rendered inside the modal. */
   children: React.ReactNode;
-  /** Palette used for modal surface and text. @default 'light' */
-  theme?: ThemeName;
+  /** Palette used for modal surface and text. Defaults to the nearest ThemeProvider, or to 'light' if none is present */
+  theme?: ReactNativeTheme;
   /** Style applied to the dialog content panel. */
   contentStyle?: StyleProp<ViewStyle>;
 }
@@ -34,8 +34,8 @@ export interface DialogProps extends Omit<ModalProps, 'visible' | 'onRequestClos
  *   <Text>This action cannot be undone.</Text>
  * </Dialog>
  */
-export function Dialog({ open, onOpenChange, title, description, children, theme = 'light', contentStyle, ...props }: DialogProps) {
-  const colors = themes[theme];
+export function Dialog({ open, onOpenChange, title, description, children, theme, contentStyle, ...props }: DialogProps) {
+  const colors = useThemeColors(theme);
   return (
     <Modal
       visible={open}

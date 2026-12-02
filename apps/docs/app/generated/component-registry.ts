@@ -63,7 +63,7 @@ export interface ComponentRegistry {
 }
 
 export const componentRegistry: ComponentRegistry = {
-  "generatedAt": "2026-11-19T10:45:43.401Z",
+  "generatedAt": "2026-12-02T06:26:47.557Z",
   "categories": [
     "Actions",
     "Forms",
@@ -78,12 +78,12 @@ export const componentRegistry: ComponentRegistry = {
   "packages": {
     "web": {
       "name": "@qzlcorp/react",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "componentCount": 51
     },
     "native": {
       "name": "@qzlcorp/react-native",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "componentCount": 48
     },
     "optionalNativeComponents": [
@@ -202,7 +202,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -276,17 +276,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for button colors.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for button colors. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -311,7 +316,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -372,7 +377,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -427,17 +432,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for button border and icon color.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for button border and icon color. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -451,7 +461,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -567,7 +577,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -582,7 +592,7 @@ export const componentRegistry: ComponentRegistry = {
         "web": "import { FileUploadInput } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <FileUploadInput label=\"Example label\" onFilesSelected={() => {}} />\n  );\n}",
         "customization": {
           "web": "import { FileUploadInput } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <FileUploadInput label=\"Example label\" onFilesSelected={() => {}} multiple={true} />\n  );\n}",
-          "native": "import { FileUploadInput } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <FileUploadInput label=\"Example label\" onPress={() => {}} theme=\"dark\" />\n  );\n}"
+          "native": "import { FileUploadInput } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <FileUploadInput label=\"Example label\" onPress={() => {}} disabled={true} />\n  );\n}"
         },
         "native": "import { FileUploadInput } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <FileUploadInput label=\"Example label\" onPress={() => {}} />\n  );\n}"
       },
@@ -683,7 +693,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -757,17 +767,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for button and file-name text.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for button and file-name text. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -781,7 +796,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -900,7 +915,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -915,7 +930,7 @@ export const componentRegistry: ComponentRegistry = {
         "web": "import { HelperText } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <HelperText>\n      Example content\n    </HelperText>\n  );\n}",
         "customization": {
           "web": "import { HelperText } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <HelperText error={true}>\n      Example content\n    </HelperText>\n  );\n}",
-          "native": "import { HelperText } from '@qzlcorp/react-native';\nimport { Text } from 'react-native';\n\nexport function Example() {\n  return (\n    <HelperText theme=\"dark\">\n      <Text>Example content</Text>\n    </HelperText>\n  );\n}"
+          "native": "import { HelperText } from '@qzlcorp/react-native';\nimport { Text } from 'react-native';\n\nexport function Example() {\n  return (\n    <HelperText error={true}>\n      <Text>Example content</Text>\n    </HelperText>\n  );\n}"
         },
         "native": "import { HelperText } from '@qzlcorp/react-native';\nimport { Text } from 'react-native';\n\nexport function Example() {\n  return (\n    <HelperText>\n      <Text>Example content</Text>\n    </HelperText>\n  );\n}"
       },
@@ -949,7 +964,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -990,17 +1005,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for normal helper text.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for normal helper text. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -1014,7 +1034,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -1029,7 +1049,7 @@ export const componentRegistry: ComponentRegistry = {
         "web": "import { Input } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <Input aria-label=\"Project name\" placeholder=\"Name your project\" />\n  );\n}",
         "customization": {
           "web": "import { Input } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <Input error={true} aria-label=\"Project name\" placeholder=\"Name your project\" />\n  );\n}",
-          "native": "import { Input } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <Input theme=\"dark\" />\n  );\n}"
+          "native": "import { Input } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <Input error={true} />\n  );\n}"
         },
         "native": "import { Input } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <Input />\n  );\n}"
       },
@@ -1063,7 +1083,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -1095,17 +1115,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for text, surface, placeholder, and border colors.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for text, surface, placeholder, and border colors. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "inputStyle",
@@ -1119,7 +1144,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -1168,7 +1193,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -1247,17 +1272,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for the trigger and option list.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for the trigger and option list. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -1271,7 +1301,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -1350,7 +1380,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -1443,17 +1473,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for the track and thumb.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for the track and thumb. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -1467,7 +1502,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -1585,7 +1620,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -1677,17 +1712,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used to distinguish completed/current and future steps.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used to distinguish completed/current and future steps. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -1701,7 +1741,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -1716,7 +1756,7 @@ export const componentRegistry: ComponentRegistry = {
         "web": "import { Textarea } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <Textarea aria-label=\"Notes\" placeholder=\"Write a note\" />\n  );\n}",
         "customization": {
           "web": "import { Textarea } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <Textarea error={true} aria-label=\"Notes\" placeholder=\"Write a note\" />\n  );\n}",
-          "native": "import { Textarea } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <Textarea theme=\"light\" />\n  );\n}"
+          "native": "import { Textarea } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <Textarea error={false} />\n  );\n}"
         },
         "native": "import { Textarea } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <Textarea />\n  );\n}"
       },
@@ -1750,7 +1790,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -1793,20 +1833,25 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
               "defaultValue": null,
-              "description": "Palette used for text, surface, placeholder, and border colors.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "description": "Palette used for text, surface, placeholder, and border colors. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -1855,7 +1900,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -1909,17 +1954,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for the check mark and control.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for the check mark and control. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -1933,7 +1983,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -2031,7 +2081,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -2099,17 +2149,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for selected and unselected controls.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for selected and unselected controls. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -2123,7 +2178,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -2219,7 +2274,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -2287,17 +2342,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for selected and unselected options.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for selected and unselected options. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -2311,7 +2371,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -2407,7 +2467,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -2475,17 +2535,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for selected and unselected cards.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for selected and unselected cards. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -2499,7 +2564,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -2601,7 +2666,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -2661,17 +2726,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for filled and empty stars.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for filled and empty stars. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -2685,7 +2755,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -2745,7 +2815,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -2788,20 +2858,25 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for the track and thumb.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for the track and thumb. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -2852,7 +2927,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -2895,17 +2970,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for the message.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for the message. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -2919,7 +2999,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -2971,7 +3051,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -3006,20 +3086,25 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used to resolve the badge colors.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used to resolve the badge colors. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -3090,7 +3175,7 @@ export const componentRegistry: ComponentRegistry = {
               ]
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -3142,17 +3227,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used to resolve the status color.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used to resolve the status color. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -3166,7 +3256,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -3245,7 +3335,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -3305,17 +3395,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for the track and filled portion.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for the track and filled portion. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -3329,7 +3424,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -3344,7 +3439,7 @@ export const componentRegistry: ComponentRegistry = {
         "web": "import { Skeleton } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <Skeleton />\n  );\n}",
         "customization": {
           "web": "import { Skeleton } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <Skeleton circle={true} />\n  );\n}",
-          "native": "import { Skeleton } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <Skeleton theme=\"dark\" />\n  );\n}"
+          "native": "import { Skeleton } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <Skeleton circle={true} />\n  );\n}"
         },
         "native": "import { Skeleton } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <Skeleton />\n  );\n}"
       },
@@ -3378,7 +3473,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -3408,17 +3503,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for the placeholder surface.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for the placeholder surface. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -3432,7 +3532,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -3493,7 +3593,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -3535,17 +3635,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for the indicator color.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for the indicator color. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -3559,7 +3664,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -3644,7 +3749,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -3701,17 +3806,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used to distinguish completed/current and future steps.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used to distinguish completed/current and future steps. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -3725,7 +3835,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -3809,7 +3919,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -3874,17 +3984,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for text, border, and surface.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for text, border, and surface. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -3898,7 +4013,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -3913,7 +4028,7 @@ export const componentRegistry: ComponentRegistry = {
         "web": "import { Accordion } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <Accordion title=\"Example title\">\n      Example content\n    </Accordion>\n  );\n}",
         "customization": {
           "web": "import { Accordion } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <Accordion title=\"Example title\" open={false}>\n      Example content\n    </Accordion>\n  );\n}",
-          "native": "import { Accordion } from '@qzlcorp/react-native';\nimport { Text } from 'react-native';\n\nexport function Example() {\n  return (\n    <Accordion title=\"Example title\" theme=\"dark\">\n      <Text>Example content</Text>\n    </Accordion>\n  );\n}"
+          "native": "import { Accordion } from '@qzlcorp/react-native';\nimport { Text } from 'react-native';\n\nexport function Example() {\n  return (\n    <Accordion title=\"Example title\" open={false}>\n      <Text>Example content</Text>\n    </Accordion>\n  );\n}"
         },
         "native": "import { Accordion } from '@qzlcorp/react-native';\nimport { Text } from 'react-native';\n\nexport function Example() {\n  return (\n    <Accordion title=\"Example title\">\n      <Text>Example content</Text>\n    </Accordion>\n  );\n}"
       },
@@ -3983,7 +4098,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -4051,17 +4166,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for row text and divider.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for row text and divider. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "children",
@@ -4086,7 +4206,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -4158,7 +4278,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -4213,17 +4333,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for the fallback background and initials.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for the fallback background and initials. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -4237,7 +4362,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -4252,7 +4377,7 @@ export const componentRegistry: ComponentRegistry = {
         "web": "import { Card } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <Card>\n      Example content\n    </Card>\n  );\n}",
         "customization": {
           "web": "import { Card } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <Card variant=\"featured\">\n      Example content\n    </Card>\n  );\n}",
-          "native": "import { Card } from '@qzlcorp/react-native';\nimport { Text } from 'react-native';\n\nexport function Example() {\n  return (\n    <Card theme=\"dark\">\n      <Text>Example content</Text>\n    </Card>\n  );\n}"
+          "native": "import { Card } from '@qzlcorp/react-native';\nimport { Text } from 'react-native';\n\nexport function Example() {\n  return (\n    <Card elevated={false}>\n      <Text>Example content</Text>\n    </Card>\n  );\n}"
         },
         "native": "import { Card } from '@qzlcorp/react-native';\nimport { Text } from 'react-native';\n\nexport function Example() {\n  return (\n    <Card>\n      <Text>Example content</Text>\n    </Card>\n  );\n}"
       },
@@ -4308,7 +4433,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -4340,20 +4465,25 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for the border and surface.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for the border and surface. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -4416,7 +4546,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -4460,17 +4590,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for the separator color.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for the separator color. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -4484,7 +4619,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -4558,7 +4693,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -4632,17 +4767,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for tag colors.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for tag colors. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -4656,7 +4796,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -4744,7 +4884,7 @@ export const componentRegistry: ComponentRegistry = {
               ]
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -4789,20 +4929,25 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for text color.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for text color. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -4867,7 +5012,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -4913,17 +5058,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for current, linked, and separator text.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for current, linked, and separator text. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -4937,7 +5087,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -4952,7 +5102,7 @@ export const componentRegistry: ComponentRegistry = {
         "web": "import { Carousel } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <Carousel slides={[<span>Overview</span>, <span>Details</span>]} />\n  );\n}",
         "customization": {
           "web": "import { Carousel } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <Carousel slides={[<span>Overview</span>, <span>Details</span>]} navigation=\"arrows\" />\n  );\n}",
-          "native": "import { Carousel, Typography } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <Carousel slides={[<Typography key=\"overview\">Overview</Typography>, <Typography key=\"details\">Details</Typography>]} theme=\"dark\" />\n  );\n}"
+          "native": "import { Carousel, Typography } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <Carousel slides={[<Typography key=\"overview\">Overview</Typography>, <Typography key=\"details\">Details</Typography>]} navigation=\"arrows\" />\n  );\n}"
         },
         "native": "import { Carousel, Typography } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <Carousel slides={[<Typography key=\"overview\">Overview</Typography>, <Typography key=\"details\">Details</Typography>]} />\n  );\n}"
       },
@@ -5172,7 +5322,7 @@ export const componentRegistry: ComponentRegistry = {
               ]
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -5388,17 +5538,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for navigation controls and pips.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for navigation controls and pips. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -5412,7 +5567,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -5477,7 +5632,7 @@ export const componentRegistry: ComponentRegistry = {
               ]
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -5523,17 +5678,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for trigger and menu surfaces.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for trigger and menu surfaces. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -5547,7 +5707,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -5612,7 +5772,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -5658,17 +5818,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for selected and unselected entries.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for selected and unselected entries. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -5682,7 +5847,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -5761,7 +5926,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -5821,17 +5986,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for page controls.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for page controls. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -5845,7 +6015,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -5933,7 +6103,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -5993,17 +6163,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for selected and unselected pips.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for selected and unselected pips. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -6017,7 +6192,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -6124,7 +6299,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -6181,17 +6356,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for selected and unselected tabs.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for selected and unselected tabs. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -6205,7 +6385,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -6220,7 +6400,7 @@ export const componentRegistry: ComponentRegistry = {
         "web": "import { BottomSheet } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <BottomSheet open={false} onOpenChange={() => {}} title=\"Example title\">\n      Example content\n    </BottomSheet>\n  );\n}",
         "customization": {
           "web": "import { BottomSheet } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <BottomSheet open={false} onOpenChange={() => {}} title=\"Example title\" className=\"custom-example\">\n      Example content\n    </BottomSheet>\n  );\n}",
-          "native": "import { BottomSheet } from '@qzlcorp/react-native';\nimport { Text } from 'react-native';\n\nexport function Example() {\n  return (\n    <BottomSheet open={false} onOpenChange={() => {}} title=\"Example title\" theme=\"light\">\n      <Text>Example content</Text>\n    </BottomSheet>\n  );\n}"
+          "native": "import { BottomSheet } from '@qzlcorp/react-native';\nimport { Text } from 'react-native';\n\nexport function Example() {\n  return (\n    <BottomSheet open={false} onOpenChange={() => {}} title=\"Example title\" theme=\"dark\">\n      <Text>Example content</Text>\n    </BottomSheet>\n  );\n}"
         },
         "native": "import { BottomSheet } from '@qzlcorp/react-native';\nimport { Text } from 'react-native';\n\nexport function Example() {\n  return (\n    <BottomSheet open={false} onOpenChange={() => {}} title=\"Example title\">\n      <Text>Example content</Text>\n    </BottomSheet>\n  );\n}"
       },
@@ -6307,7 +6487,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -6381,17 +6561,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
               "defaultValue": null,
-              "description": "Palette used for the panel and text.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "description": "Palette used for the panel and text. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "contentStyle",
@@ -6405,7 +6590,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -6509,7 +6694,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -6585,17 +6770,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for modal surface and text.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for modal surface and text. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "contentStyle",
@@ -6609,7 +6799,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -6686,7 +6876,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -6735,17 +6925,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for the trigger and panel.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for the trigger and panel. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -6759,7 +6954,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -6774,7 +6969,7 @@ export const componentRegistry: ComponentRegistry = {
         "web": "import { SideSheet } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <SideSheet open={false} onOpenChange={() => {}} title=\"Example title\">\n      Example content\n    </SideSheet>\n  );\n}",
         "customization": {
           "web": "import { SideSheet } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <SideSheet open={false} onOpenChange={() => {}} title=\"Example title\" className=\"custom-example\">\n      Example content\n    </SideSheet>\n  );\n}",
-          "native": "import { SideSheet } from '@qzlcorp/react-native';\nimport { Text } from 'react-native';\n\nexport function Example() {\n  return (\n    <SideSheet open={false} onOpenChange={() => {}} title=\"Example title\" theme=\"light\">\n      <Text>Example content</Text>\n    </SideSheet>\n  );\n}"
+          "native": "import { SideSheet } from '@qzlcorp/react-native';\nimport { Text } from 'react-native';\n\nexport function Example() {\n  return (\n    <SideSheet open={false} onOpenChange={() => {}} title=\"Example title\" theme=\"dark\">\n      <Text>Example content</Text>\n    </SideSheet>\n  );\n}"
         },
         "native": "import { SideSheet } from '@qzlcorp/react-native';\nimport { Text } from 'react-native';\n\nexport function Example() {\n  return (\n    <SideSheet open={false} onOpenChange={() => {}} title=\"Example title\">\n      <Text>Example content</Text>\n    </SideSheet>\n  );\n}"
       },
@@ -6861,7 +7056,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -6935,17 +7130,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
               "defaultValue": null,
-              "description": "Palette used for the panel and text.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "description": "Palette used for the panel and text. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "contentStyle",
@@ -6959,7 +7159,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -7014,7 +7214,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -7052,17 +7252,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for the help affordance and message.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for the help affordance and message. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -7076,7 +7281,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -7091,7 +7296,7 @@ export const componentRegistry: ComponentRegistry = {
         "web": "import { AreaChart } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <AreaChart title=\"Example title\" labels={['Mon', 'Tue', 'Wed']} series={[{ label: 'Visits', values: [12, 18, 15] }]} />\n  );\n}",
         "customization": {
           "web": "import { AreaChart } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <AreaChart title=\"Example title\" labels={['Mon', 'Tue', 'Wed']} series={[{ label: 'Visits', values: [12, 18, 15] }]} stacked={true} />\n  );\n}",
-          "native": "import { AreaChart } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <AreaChart title=\"Example title\" labels={['Mon', 'Tue', 'Wed']} series={[{ label: 'Visits', values: [12, 18, 15] }]} theme=\"dark\" />\n  );\n}"
+          "native": "import { AreaChart } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <AreaChart title=\"Example title\" labels={['Mon', 'Tue', 'Wed']} series={[{ label: 'Visits', values: [12, 18, 15] }]} stacked={true} />\n  );\n}"
         },
         "native": "import { AreaChart } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <AreaChart title=\"Example title\" labels={['Mon', 'Tue', 'Wed']} series={[{ label: 'Visits', values: [12, 18, 15] }]} />\n  );\n}"
       },
@@ -7177,7 +7382,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -7259,17 +7464,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for chart text, grid lines, and default series colors.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for chart text, grid lines, and default series colors. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -7283,7 +7493,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -7414,7 +7624,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -7526,17 +7736,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for chart text, tracks, and default bars.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for chart text, tracks, and default bars. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -7550,7 +7765,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -7687,7 +7902,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -7766,17 +7981,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for table text, borders, and header surface.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for table text, borders, and header surface. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -7790,7 +8010,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -7877,7 +8097,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -7945,17 +8165,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for chart text and default slice colors.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for chart text and default slice colors. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -7969,7 +8194,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -8056,7 +8281,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -8124,17 +8349,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for chart text, grid lines, and default series colors.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for chart text, grid lines, and default series colors. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -8148,7 +8378,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -8163,7 +8393,7 @@ export const componentRegistry: ComponentRegistry = {
         "web": "import { MetricCard } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <MetricCard label=\"Example label\" value=\"$24.8k\" />\n  );\n}",
         "customization": {
           "web": "import { MetricCard } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <MetricCard label=\"Example label\" value=\"$24.8k\" trend=\"positive\" />\n  );\n}",
-          "native": "import { MetricCard } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <MetricCard label=\"Example label\" value=\"$24.8k\" theme=\"dark\" />\n  );\n}"
+          "native": "import { MetricCard } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <MetricCard label=\"Example label\" value=\"$24.8k\" trend=\"positive\" />\n  );\n}"
         },
         "native": "import { MetricCard } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <MetricCard label=\"Example label\" value=\"$24.8k\" />\n  );\n}"
       },
@@ -8261,7 +8491,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -8355,17 +8585,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for the card text and status color.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for the card text and status color. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -8379,7 +8614,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -8394,7 +8629,7 @@ export const componentRegistry: ComponentRegistry = {
         "web": "import { MarkdownEditor } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <MarkdownEditor label=\"Example label\" value=\"team\" onValueChange={() => {}} />\n  );\n}",
         "customization": {
           "web": "import { MarkdownEditor } from '@qzlcorp/react';\nimport '@qzlcorp/react/styles.css';\n\nexport function Example() {\n  return (\n    <MarkdownEditor label=\"Example label\" value=\"team\" onValueChange={() => {}} preview={true} />\n  );\n}",
-          "native": "import { MarkdownEditor } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <MarkdownEditor label=\"Example label\" value=\"team\" onValueChange={() => {}} theme=\"dark\" />\n  );\n}"
+          "native": "import { MarkdownEditor } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <MarkdownEditor label=\"Example label\" value=\"team\" onValueChange={() => {}} preview={true} />\n  );\n}"
         },
         "native": "import { MarkdownEditor } from '@qzlcorp/react-native';\n\nexport function Example() {\n  return (\n    <MarkdownEditor label=\"Example label\" value=\"team\" onValueChange={() => {}} />\n  );\n}"
       },
@@ -8461,7 +8696,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "native": {
           "platform": "native",
@@ -8526,17 +8761,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for the input and preview.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for the input and preview. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -8561,7 +8801,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       }
     },
@@ -8629,7 +8869,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         "nativeOptional": {
           "platform": "native",
@@ -8667,17 +8907,22 @@ export const componentRegistry: ComponentRegistry = {
             },
             {
               "name": "theme",
-              "type": "\"light\" | \"dark\" | undefined",
+              "type": "ReactNativeTheme | undefined",
               "optional": true,
               "required": false,
-              "defaultValue": "'light'",
-              "description": "Palette used for the scanner controls and status text.",
-              "documentedDefault": "'light'",
-              "allowedValues": [
-                "light",
-                "dark"
-              ],
-              "relatedTypes": []
+              "defaultValue": null,
+              "description": "Palette used for the scanner controls and status text. Defaults to the nearest ThemeProvider, or to 'light' if none is present",
+              "documentedDefault": null,
+              "allowedValues": [],
+              "relatedTypes": [
+                {
+                  "name": "ReactNativeTheme",
+                  "definition": "export type ReactNativeTheme = ThemeName | ThemeTokens;",
+                  "description": "A built-in theme name or a complete semantic color palette.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/theme.tsx"
+                }
+              ]
             },
             {
               "name": "style",
@@ -8691,7 +8936,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.2.1",
+          "version": "0.3.0",
           "dependencies": [
             "expo-camera"
           ]

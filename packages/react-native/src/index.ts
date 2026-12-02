@@ -1,16 +1,20 @@
 /**
  * Shared theme-related exports from `@qzlcorp/tokens`:
  * - `qzlTokens` exposes the shared design-token values.
- * - `reactNativeTheme` exposes palettes selected by native components through their `theme` prop.
+ * - `reactNativeTokens` exposes numeric dimensions for React Native styles.
+ * - `reactNativeTheme` exposes the built-in palettes used by native components and `ThemeProvider`.
  * - `getThemeCssVariables` is the token package's CSS-variable helper; native components use the
  *   theme palette directly instead.
  */
-export { qzlTokens, themes as reactNativeTheme, getThemeCssVariables } from '@qzlcorp/tokens';
+export { qzlTokens, reactNativeTokens, themes as reactNativeTheme, getThemeCssVariables } from '@qzlcorp/tokens';
 /**
  * Public theme types from the shared token package: `ReactNativeThemeName` names the available
- * palettes, and `ThemeTokens` describes one palette.
+ * palettes, and `ThemeTokens` describes one palette. `ReactNativeTheme` accepts a theme name or a
+ * custom palette inherited through `ThemeProvider` or a component's `theme` prop.
  */
 export type { ThemeName as ReactNativeThemeName, ThemeTokens } from '@qzlcorp/tokens';
+export { createReactNativeTheme, ThemeProvider } from './theme.js';
+export type { ReactNativeTheme, ThemeProviderProps } from './theme.js';
 export * from './components/accordion.js';
 export * from './components/area-chart.js';
 export * from './components/alert.js';
