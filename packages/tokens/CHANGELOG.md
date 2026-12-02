@@ -6,6 +6,12 @@
 
 - Allow typed CSS variable overrides when generating semantic theme variables.
 
+## 0.4.0
+
+### Minor Changes
+
+- 5da620c: Add a React Native theme provider with custom semantic palette overrides and publish numeric React Native dimension tokens.
+
 ## 0.3.0
 
 ### Minor Changes

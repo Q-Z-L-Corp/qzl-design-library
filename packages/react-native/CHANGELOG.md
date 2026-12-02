@@ -1,5 +1,16 @@
 # @qzlcorp/react-native
 
+## 0.4.0
+
+### Minor Changes
+
+- 5da620c: Add a React Native theme provider with custom semantic palette overrides and publish numeric React Native dimension tokens.
+
+### Patch Changes
+
+- Updated dependencies [5da620c]
+  - @qzlcorp/tokens@0.4.0
+
 ## 0.3.0
 
 ### Minor Changes

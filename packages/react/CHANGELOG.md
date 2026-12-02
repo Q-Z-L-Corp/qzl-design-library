@@ -7,6 +7,13 @@
 - Add accessible `FormField`, a loading state for `Button`, rich ReactNode tab labels, and explicit Next.js client boundaries for interactive components.
 - Add semantic `LinkButton` navigation and a featured `Card` variant.
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies [5da620c]
+  - @qzlcorp/tokens@0.4.0
+
 ## 0.3.0
 
 ### Minor Changes
