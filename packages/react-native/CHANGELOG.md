@@ -6,6 +6,19 @@
 
 - Forward refs from `Button` and `IconButton` and add a larger `IconButton` size.
 
+## 0.5.0
+
+### Minor Changes
+
+- edf2043: Add forwarded refs to Button and IconButton, expose a larger IconButton target, improve Web hover, pressed, and Tailwind-layer styling, and use pointer events for single Slider commit notifications.
+
+### Patch Changes
+
+- Updated dependencies [edf2043]
+- Updated dependencies [edf2043]
+  - @qzlcorp/core@0.3.1
+  - @qzlcorp/tokens@0.4.1
+
 ## 0.4.0
 
 ### Minor Changes
