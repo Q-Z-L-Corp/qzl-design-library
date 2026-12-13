@@ -1,5 +1,11 @@
 # @qzlcorp/core
 
+## 0.3.1
+
+### Patch Changes
+
+- edf2043: Fall back to the system theme when browser storage access is blocked.
+
 ## 0.3.0
 
 ### Minor Changes

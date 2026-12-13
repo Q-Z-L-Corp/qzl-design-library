@@ -8,6 +8,19 @@
 - Add accessible `FormField`, a loading state for `Button`, rich ReactNode tab labels, and explicit Next.js client boundaries for interactive components.
 - Add semantic `LinkButton` navigation and a featured `Card` variant.
 
+## 0.4.0
+
+### Minor Changes
+
+- edf2043: Add forwarded refs to Button and IconButton, expose a larger IconButton target, improve Web hover, pressed, and Tailwind-layer styling, and use pointer events for single Slider commit notifications.
+
+### Patch Changes
+
+- Updated dependencies [edf2043]
+- Updated dependencies [edf2043]
+  - @qzlcorp/core@0.3.1
+  - @qzlcorp/tokens@0.4.1
+
 ## 0.3.1
 
 ### Patch Changes

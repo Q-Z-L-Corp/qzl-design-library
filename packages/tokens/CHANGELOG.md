@@ -6,6 +6,12 @@
 
 - Allow typed CSS variable overrides when generating semantic theme variables.
 
+## 0.4.1
+
+### Patch Changes
+
+- edf2043: Darken the light-theme soft text token to meet normal-text contrast on semantic surfaces.
+
 ## 0.4.0
 
 ### Minor Changes
