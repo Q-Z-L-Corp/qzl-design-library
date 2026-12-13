@@ -202,7 +202,25 @@ function getTypeDefinitions(typeNode, checker) {
   });
 }
 
-function serializeComponent(platform, packageName, functionDeclaration, checker) {
+function getComponentFunction(declaration) {
+  if (ts.isFunctionDeclaration(declaration)) return declaration;
+  if (!ts.isVariableDeclaration(declaration) || !declaration.initializer) return undefined;
+  if (ts.isArrowFunction(declaration.initializer) || ts.isFunctionExpression(declaration.initializer)) {
+    return declaration.initializer;
+  }
+  if (!ts.isCallExpression(declaration.initializer)) return undefined;
+  const expression = declaration.initializer.expression;
+  const functionName = ts.isPropertyAccessExpression(expression)
+    ? expression.name.text
+    : ts.isIdentifier(expression) ? expression.text : undefined;
+  if (functionName !== 'forwardRef') return undefined;
+  const renderFunction = declaration.initializer.arguments[0];
+  return renderFunction && (ts.isArrowFunction(renderFunction) || ts.isFunctionExpression(renderFunction))
+    ? renderFunction
+    : undefined;
+}
+
+function serializeComponent(platform, packageName, functionDeclaration, checker, exportedSymbol) {
   const sourceFile = functionDeclaration.getSourceFile();
   const propsParameter = functionDeclaration.parameters[0];
   const propsType = propsParameter?.type ? checker.getTypeFromTypeNode(propsParameter.type) : undefined;
@@ -222,7 +240,13 @@ function serializeComponent(platform, packageName, functionDeclaration, checker)
     const typeInformation = getTypeDefinitions(declaration.type, checker);
     return [{
       name: propName,
-      type: propertyType ? checker.typeToString(propertyType, declaration, ts.TypeFormatFlags.NoTruncation) : 'unknown',
+      type: propertyType
+        ? checker.typeToString(
+          propertyType,
+          declaration,
+          ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope
+        )
+        : 'unknown',
       optional: Boolean(declaration.questionToken),
       required: !declaration.questionToken && defaultValue === undefined,
       defaultValue: defaultValue ?? null,
@@ -232,7 +256,7 @@ function serializeComponent(platform, packageName, functionDeclaration, checker)
       relatedTypes: typeInformation
     }];
   });
-  const componentSymbol = checker.getSymbolAtLocation(functionDeclaration.name);
+  const componentSymbol = exportedSymbol ?? checker.getSymbolAtLocation(functionDeclaration.name);
   const componentDescription = getComment(componentSymbol, checker);
   const relativeSourcePath = path.relative(repositoryRoot, sourceFile.fileName).split(path.sep).join('/');
 
@@ -341,12 +365,7 @@ function getPublicApiRecords(program, entryPath, platform, packageName) {
         callbackParameters: callbackParameterDocs
       }];
     });
-    const functionDeclaration = ts.isFunctionDeclaration(declaration)
-      ? declaration
-      : ts.isVariableDeclaration(declaration) && declaration.initializer
-        && (ts.isArrowFunction(declaration.initializer) || ts.isFunctionExpression(declaration.initializer))
-        ? declaration.initializer
-        : undefined;
+    const functionDeclaration = getComponentFunction(declaration);
     const functionParameters = functionDeclaration && !isComponent
       ? functionDeclaration.parameters.map((parameter) => ({
         name: parameter.name.getText(sourceFile),
@@ -368,7 +387,13 @@ function getPublicApiRecords(program, entryPath, platform, packageName) {
         : [];
     const examples = getExamples(declarationSymbol, checker);
     const signature = isCallable
-      ? checker.typeToString(exportedType, declaration, ts.TypeFormatFlags.NoTruncation)
+      ? ts.isVariableDeclaration(declaration) && declaration.type
+        ? declaration.type.getText(sourceFile)
+        : checker.typeToString(
+          exportedType,
+          declaration,
+          ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope
+        )
       : ts.isTypeAliasDeclaration(declaration)
         ? declaration.type.getText(sourceFile)
         : ts.isInterfaceDeclaration(declaration) ? `interface ${declaration.name.text}`
@@ -467,11 +492,16 @@ function getExportedComponents(program, entryPath, platform, packageName) {
 
   return checker.getExportsOfModule(entrySymbol).flatMap((exportSymbol) => {
     const target = exportSymbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exportSymbol) : exportSymbol;
-    const declaration = target.declarations?.find((item) => ts.isFunctionDeclaration(item) && item.name?.text === exportSymbol.name);
+    const declaration = target.declarations?.find((item) =>
+      (ts.isFunctionDeclaration(item) && item.name?.text === exportSymbol.name)
+      || (ts.isVariableDeclaration(item) && ts.isIdentifier(item.name) && item.name.text === exportSymbol.name && getComponentFunction(item))
+    );
     if (!declaration || !/^[A-Z]/.test(exportSymbol.name) || componentCatalogExclusions.has(exportSymbol.name)) return [];
+    const functionDeclaration = getComponentFunction(declaration);
+    if (!functionDeclaration) return [];
     return [{
       name: exportSymbol.name,
-      api: serializeComponent(platform, packageName, declaration, checker)
+      api: serializeComponent(platform, packageName, functionDeclaration, checker, exportSymbol)
     }];
   });
 }
@@ -798,7 +828,6 @@ const components = [...componentMap.values()].sort((left, right) =>
   categoryOrder.indexOf(left.category) - categoryOrder.indexOf(right.category) || left.name.localeCompare(right.name)
 );
 const registry = {
-  generatedAt: new Date().toISOString(),
   categories: [...new Set(components.map((component) => component.category))],
   packages: {
     web: { name: webPackage.packageName, version: webPackage.version, componentCount: webPackage.components.length },
@@ -862,7 +891,6 @@ export interface ComponentRecord {
 }
 
 export interface ComponentRegistry {
-  generatedAt: string;
   categories: string[];
   packages: {
     web: { name: string; version: string; componentCount: number };

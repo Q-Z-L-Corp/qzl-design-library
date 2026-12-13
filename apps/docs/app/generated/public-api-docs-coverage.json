@@ -1,7 +1,7 @@
 {
   "coverage": {
-    "total": 1767,
-    "documented": 1767,
+    "total": 1777,
+    "documented": 1777,
     "failures": []
   },
   "packages": [
@@ -13,7 +13,7 @@
           "platform": "web",
           "name": "Accordion",
           "kind": "component",
-          "signature": "({ title, open, defaultOpen, onOpenChange, className, children, ...props }: AccordionProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ title, open, defaultOpen, onOpenChange, className, children, ...props }: AccordionProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/accordion.tsx",
           "description": "Renders a disclosure control and its associated region.",
           "examples": [
@@ -75,7 +75,7 @@
           "platform": "web",
           "name": "AreaChart",
           "kind": "component",
-          "signature": "({ title, labels, series, stacked, formatValue, className, ...props }: AreaChartProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ title, labels, series, stacked, formatValue, className, ...props }: AreaChartProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/area-chart.tsx",
           "description": "Renders area series over shared labels. Use `stacked` for cumulative, non-negative values.",
           "examples": [
@@ -178,7 +178,7 @@
           "platform": "web",
           "name": "Avatar",
           "kind": "component",
-          "signature": "({ name, src, size, className, ...props }: AvatarProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ name, src, size, className, ...props }: AvatarProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/avatar.tsx",
           "description": "Displays a named image, falling back to up to two initials when no image is available.",
           "examples": [
@@ -226,7 +226,7 @@
           "platform": "web",
           "name": "BarChart",
           "kind": "component",
-          "signature": "({ title, data, series, orientation, mode, formatValue, className, ...props }: BarChartProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ title, data, series, orientation, mode, formatValue, className, ...props }: BarChartProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/bar-chart.tsx",
           "description": "Renders horizontal or vertical bars, with grouped and stacked multi-series layouts.\nThe accessible data labels remain available alongside the visual bars.",
           "examples": [
@@ -398,7 +398,7 @@
           "platform": "web",
           "name": "Breadcrumbs",
           "kind": "component",
-          "signature": "({ items, label, className, ...props }: BreadcrumbsProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ items, label, className, ...props }: BreadcrumbsProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/breadcrumbs.tsx",
           "description": "Renders an ordered breadcrumb trail; the final item is current unless overridden.",
           "examples": [
@@ -471,20 +471,6 @@
         {
           "packageName": "@qzlcorp/react",
           "platform": "web",
-          "name": "Button",
-          "kind": "component",
-          "signature": "({ className, variant, size, fullWidth, loading, disabled, children, type, \"aria-busy\": ariaBusy, ...props }: ButtonProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
-          "sourcePath": "packages/react/src/components/button.tsx",
-          "description": "Renders a styled HTML button with variant, size, and width options. Its `type`\ndefaults to `button`.",
-          "examples": [
-            "```tsx\n<Button variant=\"primary\" onClick={save}>Save</Button>\n```"
-          ],
-          "members": [],
-          "parameters": []
-        },
-        {
-          "packageName": "@qzlcorp/react",
-          "platform": "web",
           "name": "ButtonVariant",
           "kind": "type",
           "signature": "'primary' | 'secondary' | 'ghost' | 'danger'",
@@ -550,6 +536,20 @@
         {
           "packageName": "@qzlcorp/react",
           "platform": "web",
+          "name": "Button",
+          "kind": "component",
+          "signature": "React.ForwardRefExoticComponent<ButtonProps & React.RefAttributes<HTMLButtonElement>>",
+          "sourcePath": "packages/react/src/components/button.tsx",
+          "description": "Renders a styled HTML button with variant, size, and width options. Its `type`\ndefaults to `button`.",
+          "examples": [
+            "```tsx\n<Button variant=\"primary\" onClick={save}>Save</Button>\n```"
+          ],
+          "members": [],
+          "parameters": []
+        },
+        {
+          "packageName": "@qzlcorp/react",
+          "platform": "web",
           "name": "getButtonClassName",
           "kind": "function",
           "signature": "(className: string | undefined, variant: ButtonVariant | undefined, size: ButtonSize | undefined, fullWidth: boolean) => string",
@@ -591,7 +591,7 @@
           "platform": "web",
           "name": "LinkButton",
           "kind": "component",
-          "signature": "({ className, variant, size, fullWidth, renderAs: Component, ...props }: LinkButtonProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ className, variant, size, fullWidth, renderAs: Component, ...props }: LinkButtonProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/link-button.tsx",
           "description": "Renders a semantic HTML link with the visual treatment of a button.",
           "examples": [
@@ -653,7 +653,7 @@
           "platform": "web",
           "name": "Card",
           "kind": "component",
-          "signature": "({ className, variant, elevated, ...props }: CardProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ className, variant, elevated, ...props }: CardProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/card.tsx",
           "description": "Renders a content container with optional elevated styling.",
           "examples": [
@@ -706,7 +706,7 @@
           "platform": "web",
           "name": "DataTable",
           "kind": "component",
-          "signature": "<Row>({ columns, rows, getRowKey, caption, emptyMessage, loading, loadingRowCount, responsive, className, ...props }: DataTableProps<Row>) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "<Row>({ columns, rows, getRowKey, caption, emptyMessage, loading, loadingRowCount, responsive, className, ...props }: DataTableProps<Row>) => JSX.Element",
           "sourcePath": "packages/react/src/components/data-table.tsx",
           "description": "Renders a table with optional client-side sorting for columns that define `sortValue`.",
           "examples": [
@@ -870,7 +870,7 @@
           "platform": "web",
           "name": "DonutChart",
           "kind": "component",
-          "signature": "({ title, data, centerLabel, formatValue, className, ...props }: DonutChartProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ title, data, centerLabel, formatValue, className, ...props }: DonutChartProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/donut-chart.tsx",
           "description": "Shows proportional category values as a donut, with a labeled total and text legend.",
           "examples": [
@@ -966,7 +966,7 @@
           "platform": "web",
           "name": "DropdownMenu",
           "kind": "component",
-          "signature": "({ label, items, className, ...props }: DropdownMenuProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ label, items, className, ...props }: DropdownMenuProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/dropdown-menu.tsx",
           "description": "Renders an HTML disclosure menu; selecting an enabled item invokes its callback and closes it.",
           "examples": [
@@ -1041,7 +1041,7 @@
           "platform": "web",
           "name": "Input",
           "kind": "component",
-          "signature": "({ className, error, ...props }: InputProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ className, error, ...props }: InputProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/input.tsx",
           "description": "Renders an HTML input with the library's input styling.",
           "examples": [
@@ -1075,7 +1075,7 @@
           "platform": "web",
           "name": "FormField",
           "kind": "component",
-          "signature": "({ label, control, hint, error, required, controlId, className }: FormFieldProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ label, control, hint, error, required, controlId, className }: FormFieldProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/form-field.tsx",
           "description": "Renders a labeled form field and gives its control linked accessibility attributes.",
           "examples": [
@@ -1192,7 +1192,7 @@
           "platform": "web",
           "name": "LineChart",
           "kind": "component",
-          "signature": "({ title, labels, series, formatValue, className, ...props }: LineChartProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ title, labels, series, formatValue, className, ...props }: LineChartProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/line-chart.tsx",
           "description": "Renders one or more time series with shared category labels and a readable data summary.",
           "examples": [
@@ -1288,7 +1288,7 @@
           "platform": "web",
           "name": "MetricCard",
           "kind": "component",
-          "signature": "({ label, value, change, trend, comparison, description, className, ...props }: MetricCardProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ label, value, change, trend, comparison, description, className, ...props }: MetricCardProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/metric-card.tsx",
           "description": "Presents a key metric with optional change, comparison period, and supporting context.",
           "examples": [
@@ -1369,7 +1369,7 @@
           "platform": "web",
           "name": "Badge",
           "kind": "component",
-          "signature": "({ className, variant, ...props }: BadgeProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ className, variant, ...props }: BadgeProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/badge.tsx",
           "description": "Renders a short status or category label.",
           "examples": [
@@ -1403,7 +1403,7 @@
           "platform": "web",
           "name": "Alert",
           "kind": "component",
-          "signature": "({ className, variant, ...props }: AlertProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ className, variant, ...props }: AlertProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/alert.tsx",
           "description": "Renders a styled alert container; supply its contents and semantics as needed.",
           "examples": [
@@ -1437,7 +1437,7 @@
           "platform": "web",
           "name": "Tabs",
           "kind": "component",
-          "signature": "({ items, value, onValueChange, panelId, getTabId, tabListId }: TabsProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ items, value, onValueChange, panelId, getTabId, tabListId }: TabsProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/tabs.tsx",
           "description": "Renders an accessible, controlled tab list with arrow, Home, and End navigation.",
           "examples": [
@@ -1567,7 +1567,7 @@
           "platform": "web",
           "name": "Checkbox",
           "kind": "component",
-          "signature": "({ className, error, type, ...props }: CheckboxProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ className, error, type, ...props }: CheckboxProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/checkbox.tsx",
           "description": "Renders an HTML checkbox input with optional error styling. Its input type defaults\nto `checkbox`.",
           "examples": [
@@ -1601,7 +1601,7 @@
           "platform": "web",
           "name": "Switch",
           "kind": "component",
-          "signature": "({ checked, onCheckedChange, className, disabled, onClick, ...props }: SwitchProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ checked, onCheckedChange, className, disabled, onClick, ...props }: SwitchProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/switch.tsx",
           "description": "Renders a controlled switch using a button with switch semantics.",
           "examples": [
@@ -1649,7 +1649,7 @@
           "platform": "web",
           "name": "Textarea",
           "kind": "component",
-          "signature": "({ className, error, ...props }: TextareaProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ className, error, ...props }: TextareaProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/textarea.tsx",
           "description": "Renders an HTML textarea with the library's input styling.",
           "examples": [
@@ -1683,7 +1683,7 @@
           "platform": "web",
           "name": "Spinner",
           "kind": "component",
-          "signature": "({ className, label, size, ...props }: SpinnerProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ className, label, size, ...props }: SpinnerProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/spinner.tsx",
           "description": "Renders a loading indicator with a status role and accessible name.",
           "examples": [
@@ -1724,7 +1724,7 @@
           "platform": "web",
           "name": "Skeleton",
           "kind": "component",
-          "signature": "({ className, circle, ...props }: SkeletonProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ className, circle, ...props }: SkeletonProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/skeleton.tsx",
           "description": "Renders a decorative loading placeholder hidden from assistive technology.",
           "examples": [
@@ -1756,14 +1756,12 @@
         {
           "packageName": "@qzlcorp/react",
           "platform": "web",
-          "name": "IconButton",
-          "kind": "component",
-          "signature": "({ label, variant, className, type, ...props }: IconButtonProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "name": "IconButtonSize",
+          "kind": "type",
+          "signature": "'md' | 'lg'",
           "sourcePath": "packages/react/src/components/icon-button.tsx",
-          "description": "Renders a button whose accessible name is supplied separately from its content.\nIts HTML `type` defaults to `button`.",
-          "examples": [
-            "```tsx\n<IconButton label=\"Close\" onClick={close}>×</IconButton>\n```"
-          ],
+          "description": "Supported icon button target sizes.",
+          "examples": [],
           "members": [],
           "parameters": []
         },
@@ -1790,6 +1788,13 @@
               "optional": true,
               "description": "Visual treatment of the button.",
               "callbackParameters": []
+            },
+            {
+              "name": "size",
+              "type": "IconButtonSize",
+              "optional": true,
+              "description": "Target size of the icon button.",
+              "callbackParameters": []
             }
           ],
           "parameters": []
@@ -1797,9 +1802,23 @@
         {
           "packageName": "@qzlcorp/react",
           "platform": "web",
+          "name": "IconButton",
+          "kind": "component",
+          "signature": "React.ForwardRefExoticComponent<IconButtonProps & React.RefAttributes<HTMLButtonElement>>",
+          "sourcePath": "packages/react/src/components/icon-button.tsx",
+          "description": "Renders a button whose accessible name is supplied separately from its content.\nIts HTML `type` defaults to `button`.",
+          "examples": [
+            "```tsx\n<IconButton label=\"Close\" onClick={close}>×</IconButton>\n```"
+          ],
+          "members": [],
+          "parameters": []
+        },
+        {
+          "packageName": "@qzlcorp/react",
+          "platform": "web",
           "name": "Select",
           "kind": "component",
-          "signature": "({ className, error, ...props }: SelectProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ className, error, ...props }: SelectProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/select.tsx",
           "description": "Renders an HTML select with the library's input styling.",
           "examples": [
@@ -1833,7 +1852,7 @@
           "platform": "web",
           "name": "Dialog",
           "kind": "component",
-          "signature": "({ open, onOpenChange, title, description, className, children, onClick, onClose, onCancel, onKeyDown, ...props }: DialogProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ open, onOpenChange, title, description, className, children, onClick, onClose, onCancel, onKeyDown, ...props }: DialogProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/dialog.tsx",
           "description": "Renders a controlled modal dialog with a heading, optional description, and close control.",
           "examples": [
@@ -1909,7 +1928,7 @@
           "platform": "web",
           "name": "Tooltip",
           "kind": "component",
-          "signature": "({ content, children }: TooltipProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ content, children }: TooltipProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/tooltip.tsx",
           "description": "Associates a child element with descriptive tooltip content via `aria-describedby`.",
           "examples": [
@@ -1950,7 +1969,7 @@
           "platform": "web",
           "name": "NavigationMenu",
           "kind": "component",
-          "signature": "({ items, label, className, ...props }: NavigationMenuProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ items, label, className, ...props }: NavigationMenuProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/navigation-menu.tsx",
           "description": "Renders a labeled navigation landmark containing a list of links.",
           "examples": [
@@ -2025,7 +2044,7 @@
           "platform": "web",
           "name": "Pagination",
           "kind": "component",
-          "signature": "({ page, pageCount, onPageChange, label, className, ...props }: PaginationProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ page, pageCount, onPageChange, label, className, ...props }: PaginationProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/pagination.tsx",
           "description": "Renders previous/next controls and up to five consecutive page buttons.",
           "examples": [
@@ -2087,7 +2106,7 @@
           "platform": "web",
           "name": "Progress",
           "kind": "component",
-          "signature": "({ value, min, max, label, className, ...props }: ProgressProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ value, min, max, label, className, ...props }: ProgressProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/progress.tsx",
           "description": "Renders progress over the supplied range, clamping displayed values to its bounds.",
           "examples": [
@@ -2142,7 +2161,7 @@
           "platform": "web",
           "name": "QrScanner",
           "kind": "component",
-          "signature": "({ onScan, onScanError, label, className, ...props }: QrScannerProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ onScan, onScanError, label, className, ...props }: QrScannerProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/qr-scanner.tsx",
           "description": "Renders an opt-in camera scanner using the browser BarcodeDetector API for QR codes.\nCamera access begins only after the user activates the start control.",
           "examples": [
@@ -2204,7 +2223,7 @@
           "platform": "web",
           "name": "RadioGroup",
           "kind": "component",
-          "signature": "({ label, name, options, value, onValueChange, className, ...props }: RadioGroupProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ label, name, options, value, onValueChange, className, ...props }: RadioGroupProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/radio-group.tsx",
           "description": "Renders a fieldset of radio choices controlled by `value`.",
           "examples": [
@@ -2314,7 +2333,7 @@
           "platform": "web",
           "name": "Slider",
           "kind": "component",
-          "signature": "({ label, value, onValueChange, onValueCommit, className, ...props }: SliderProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ label, value, onValueChange, onValueCommit, className, ...props }: SliderProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/slider.tsx",
           "description": "Renders a controlled range input with its label and current numeric value.",
           "examples": [
@@ -2383,7 +2402,7 @@
           "platform": "web",
           "name": "Toast",
           "kind": "component",
-          "signature": "({ title, description, variant, onDismiss, className, ...props }: ToastProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ title, description, variant, onDismiss, className, ...props }: ToastProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/toast.tsx",
           "description": "Renders a live notification and an optional dismiss control.",
           "examples": [
@@ -2438,7 +2457,7 @@
           "platform": "web",
           "name": "MarkdownEditor",
           "kind": "component",
-          "signature": "({ label, value, onValueChange, preview, className, ...props }: MarkdownEditorProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ label, value, onValueChange, preview, className, ...props }: MarkdownEditorProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/markdown-editor.tsx",
           "description": "Renders a controlled markdown textarea with spell checking enabled and, optionally, a parsed preview.",
           "examples": [
@@ -2500,7 +2519,7 @@
           "platform": "web",
           "name": "Divider",
           "kind": "component",
-          "signature": "({ orientation, decorative, className, ...props }: DividerProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ orientation, decorative, className, ...props }: DividerProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/catalog-extensions.tsx",
           "description": "Renders a horizontal or vertical visual divider.",
           "examples": [
@@ -2514,7 +2533,7 @@
           "platform": "web",
           "name": "HelperText",
           "kind": "component",
-          "signature": "({ error, className, ...props }: HelperTextProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ error, className, ...props }: HelperTextProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/catalog-extensions.tsx",
           "description": "Renders supporting text, optionally marked and announced as an error.",
           "examples": [
@@ -2528,7 +2547,7 @@
           "platform": "web",
           "name": "Indicator",
           "kind": "component",
-          "signature": "({ label, status, className, ...props }: IndicatorProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ label, status, className, ...props }: IndicatorProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/catalog-extensions.tsx",
           "description": "Renders a status message with a decorative dot and status role.",
           "examples": [
@@ -2542,7 +2561,7 @@
           "platform": "web",
           "name": "Tag",
           "kind": "component",
-          "signature": "({ onRemove, removeLabel, variant, className, children, ...props }: TagProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ onRemove, removeLabel, variant, className, children, ...props }: TagProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/catalog-extensions.tsx",
           "description": "Renders a compact label with an optional accessible remove button.",
           "examples": [
@@ -2556,7 +2575,7 @@
           "platform": "web",
           "name": "Typography",
           "kind": "component",
-          "signature": "({ variant, as, className, ...props }: TypographyProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ variant, as, className, ...props }: TypographyProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/catalog-extensions.tsx",
           "description": "Renders content using a typography style and a semantic element.",
           "examples": [
@@ -2570,7 +2589,7 @@
           "platform": "web",
           "name": "Pips",
           "kind": "component",
-          "signature": "({ count, index, onIndexChange, label, className }: PipsProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ count, index, onIndexChange, label, className }: PipsProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/catalog-extensions.tsx",
           "description": "Renders one button per item and optionally reports selected indicator changes.",
           "examples": [
@@ -2584,7 +2603,7 @@
           "platform": "web",
           "name": "Carousel",
           "kind": "component",
-          "signature": "({ slides, index, defaultIndex, label, previousLabel, nextLabel, onIndexChange, navigation, pagination, navigationPlacement, loop, renderNavigation, renderPagination, className, ...props }: CarouselProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ slides, index, defaultIndex, label, previousLabel, nextLabel, onIndexChange, navigation, pagination, navigationPlacement, loop, renderNavigation, renderPagination, className, ...props }: CarouselProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/catalog-extensions.tsx",
           "description": "Renders one slide with configurable navigation and position indicators.",
           "examples": [
@@ -2600,7 +2619,7 @@
           "platform": "web",
           "name": "SegmentedButtons",
           "kind": "component",
-          "signature": "({ options, value, onValueChange, label, className }: SegmentedButtonsProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ options, value, onValueChange, label, className }: SegmentedButtonsProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/catalog-extensions.tsx",
           "description": "Renders a controlled set of mutually labeled buttons with pressed state.",
           "examples": [
@@ -2614,7 +2633,7 @@
           "platform": "web",
           "name": "SelectCard",
           "kind": "component",
-          "signature": "({ options, value, onValueChange, label, className }: SelectCardProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ options, value, onValueChange, label, className }: SelectCardProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/catalog-extensions.tsx",
           "description": "Renders selectable card buttons with radio-group semantics and controlled selection.",
           "examples": [
@@ -2628,7 +2647,7 @@
           "platform": "web",
           "name": "StarRating",
           "kind": "component",
-          "signature": "({ value, onValueChange, allowClear, max, label, className }: StarRatingProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ value, onValueChange, allowClear, max, label, className }: StarRatingProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/catalog-extensions.tsx",
           "description": "Renders a static or selectable integer star rating.",
           "examples": [
@@ -2642,7 +2661,7 @@
           "platform": "web",
           "name": "SteppedProgressBar",
           "kind": "component",
-          "signature": "({ steps, activeStep, label, className }: SteppedProgressBarProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ steps, activeStep, label, className }: SteppedProgressBarProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/catalog-extensions.tsx",
           "description": "Renders an ordered list with completed, current, and upcoming step states.",
           "examples": [
@@ -2656,7 +2675,7 @@
           "platform": "web",
           "name": "Stepper",
           "kind": "component",
-          "signature": "({ steps, activeStep, onStepChange, backLabel, continueLabel, label, className }: StepperProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ steps, activeStep, onStepChange, backLabel, continueLabel, label, className }: StepperProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/catalog-extensions.tsx",
           "description": "Renders a step progress list with customizable back and continue controls.",
           "examples": [
@@ -2670,7 +2689,7 @@
           "platform": "web",
           "name": "FileUploadInput",
           "kind": "component",
-          "signature": "({ label, onFilesSelected, accept, multiple, disabled, helperText, className }: FileUploadInputProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ label, onFilesSelected, accept, multiple, disabled, helperText, className }: FileUploadInputProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/catalog-extensions.tsx",
           "description": "Renders an HTML file input with a button that opens the browser's file picker.",
           "examples": [
@@ -2684,7 +2703,7 @@
           "platform": "web",
           "name": "Popover",
           "kind": "component",
-          "signature": "({ trigger, children, label, className }: PopoverProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ trigger, children, label, className }: PopoverProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/catalog-extensions.tsx",
           "description": "Renders a button-controlled popover that closes on outside pointer press or Escape.",
           "examples": [
@@ -2698,7 +2717,7 @@
           "platform": "web",
           "name": "BottomSheet",
           "kind": "component",
-          "signature": "({ className, ...props }: SheetProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ className, ...props }: SheetProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/catalog-extensions.tsx",
           "description": "Renders the shared modal dialog as a bottom-positioned sheet.",
           "examples": [
@@ -2712,7 +2731,7 @@
           "platform": "web",
           "name": "SideSheet",
           "kind": "component",
-          "signature": "({ className, ...props }: SheetProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ className, ...props }: SheetProps) => JSX.Element",
           "sourcePath": "packages/react/src/components/catalog-extensions.tsx",
           "description": "Renders the shared modal dialog as a side-positioned sheet.",
           "examples": [
@@ -3763,7 +3782,7 @@
           "platform": "native",
           "name": "ThemeProvider",
           "kind": "component",
-          "signature": "({ theme, children }: ThemeProviderProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ theme, children }: ThemeProviderProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/theme.tsx",
           "description": "Provides a theme to all nested React Native components unless a component overrides it.",
           "examples": [
@@ -3816,7 +3835,7 @@
           "platform": "native",
           "name": "Accordion",
           "kind": "component",
-          "signature": "({ title, open, defaultOpen, onOpenChange, onPress, theme, children, style, ...props }: AccordionProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ title, open, defaultOpen, onOpenChange, onPress, theme, children, style, ...props }: AccordionProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/accordion.tsx",
           "description": "Renders an accessible, pressable disclosure row with optional controlled state.",
           "examples": [
@@ -3899,7 +3918,7 @@
           "platform": "native",
           "name": "AreaChart",
           "kind": "component",
-          "signature": "({ title, labels, series, stacked, formatValue, theme, style }: AreaChartProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ title, labels, series, stacked, formatValue, theme, style }: AreaChartProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/area-chart.tsx",
           "description": "Renders area series in React Native. Set `stacked` for cumulative, non-negative values.",
           "examples": [
@@ -4016,7 +4035,7 @@
           "platform": "native",
           "name": "Alert",
           "kind": "component",
-          "signature": "({ children, variant, theme, style }: AlertProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ children, variant, theme, style }: AlertProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/alert.tsx",
           "description": "Displays a themed status message; danger alerts use the React Native alert role.",
           "examples": [
@@ -4071,7 +4090,7 @@
           "platform": "native",
           "name": "Avatar",
           "kind": "component",
-          "signature": "({ name, uri, size, theme, style, onError, ...props }: AvatarProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ name, uri, size, theme, style, onError, ...props }: AvatarProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/avatar.tsx",
           "description": "Shows a circular avatar image, falling back to the name's initials on failure.",
           "examples": [
@@ -4133,7 +4152,7 @@
           "platform": "native",
           "name": "BarChart",
           "kind": "component",
-          "signature": "({ title, data, series, orientation, mode, formatValue, theme, style }: BarChartProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ title, data, series, orientation, mode, formatValue, theme, style }: BarChartProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/bar-chart.tsx",
           "description": "Renders bars in React Native views, with horizontal or vertical, grouped or stacked layouts.\nThe category labels and values remain visible as text.",
           "examples": [
@@ -4319,7 +4338,7 @@
           "platform": "native",
           "name": "Breadcrumbs",
           "kind": "component",
-          "signature": "({ items, label, theme, style }: BreadcrumbsProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ items, label, theme, style }: BreadcrumbsProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/breadcrumbs.tsx",
           "description": "Displays a React Native breadcrumb list; non-current items are actionable only when they have an `onPress` callback.",
           "examples": [
@@ -4399,20 +4418,6 @@
         {
           "packageName": "@qzlcorp/react-native",
           "platform": "native",
-          "name": "Button",
-          "kind": "component",
-          "signature": "({ title, variant, size, loading, disabled, theme, style, textStyle, ...props }: ButtonProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
-          "sourcePath": "packages/react-native/src/components/button.tsx",
-          "description": "Renders a React Native pressable button with disabled and busy accessibility states.",
-          "examples": [
-            "<Button title=\"Save changes\" onPress={saveChanges} />"
-          ],
-          "members": [],
-          "parameters": []
-        },
-        {
-          "packageName": "@qzlcorp/react-native",
-          "platform": "native",
           "name": "ButtonProps",
           "kind": "interface",
           "signature": "interface ButtonProps",
@@ -4475,9 +4480,23 @@
         {
           "packageName": "@qzlcorp/react-native",
           "platform": "native",
+          "name": "Button",
+          "kind": "component",
+          "signature": "React.ForwardRefExoticComponent<ButtonProps & React.RefAttributes<React.ComponentRef<typeof Pressable>>>",
+          "sourcePath": "packages/react-native/src/components/button.tsx",
+          "description": "Renders a React Native pressable button with disabled and busy accessibility states.",
+          "examples": [
+            "<Button title=\"Save changes\" onPress={saveChanges} />"
+          ],
+          "members": [],
+          "parameters": []
+        },
+        {
+          "packageName": "@qzlcorp/react-native",
+          "platform": "native",
           "name": "Card",
           "kind": "component",
-          "signature": "({ elevated, theme, style, ...props }: CardProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ elevated, theme, style, ...props }: CardProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/card.tsx",
           "description": "Provides a padded React Native view with a themed surface and optional elevation.",
           "examples": [
@@ -4518,7 +4537,7 @@
           "platform": "native",
           "name": "Checkbox",
           "kind": "component",
-          "signature": "({ checked, onCheckedChange, onPress, label, theme, disabled, style, ...props }: CheckboxProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ checked, onCheckedChange, onPress, label, theme, disabled, style, ...props }: CheckboxProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/checkbox.tsx",
           "description": "Renders a labeled, controlled checkbox using React Native press and accessibility semantics.",
           "examples": [
@@ -4587,7 +4606,7 @@
           "platform": "native",
           "name": "DataTable",
           "kind": "component",
-          "signature": "<Row>({ columns, rows, getRowKey, caption, emptyMessage, theme, style }: DataTableProps<Row>) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "<Row>({ columns, rows, getRowKey, caption, emptyMessage, theme, style }: DataTableProps<Row>) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/data-table.tsx",
           "description": "Renders a horizontally scrollable table with stable local sorting for sortable columns.",
           "examples": [
@@ -4737,7 +4756,7 @@
           "platform": "native",
           "name": "DonutChart",
           "kind": "component",
-          "signature": "({ title, data, centerLabel, formatValue, theme, style }: DonutChartProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ title, data, centerLabel, formatValue, theme, style }: DonutChartProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/donut-chart.tsx",
           "description": "Shows proportional category values as a React Native SVG donut with a text legend.",
           "examples": [
@@ -4847,7 +4866,7 @@
           "platform": "native",
           "name": "Dialog",
           "kind": "component",
-          "signature": "({ open, onOpenChange, title, description, children, theme, contentStyle, ...props }: DialogProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ open, onOpenChange, title, description, children, theme, contentStyle, ...props }: DialogProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/dialog.tsx",
           "description": "Presents content in a React Native modal, defaulting to a transparent fade transition, and reports\nclose requests through `onOpenChange` (including platform close requests such as\nAndroid hardware back).",
           "examples": [
@@ -4930,7 +4949,7 @@
           "platform": "native",
           "name": "DropdownMenu",
           "kind": "component",
-          "signature": "({ label, items, theme, style }: DropdownMenuProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ label, items, theme, style }: DropdownMenuProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/dropdown-menu.tsx",
           "description": "Toggles a React Native list of actions; selecting an enabled item closes the list before calling it.",
           "examples": [
@@ -5017,14 +5036,12 @@
         {
           "packageName": "@qzlcorp/react-native",
           "platform": "native",
-          "name": "IconButton",
-          "kind": "component",
-          "signature": "({ label, children, variant, theme, style, ...props }: IconButtonProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "name": "IconButtonSize",
+          "kind": "type",
+          "signature": "'md' | 'lg'",
           "sourcePath": "packages/react-native/src/components/icon-button.tsx",
-          "description": "Renders a compact React Native button whose accessible name comes from `label`.",
-          "examples": [
-            "<IconButton label=\"Add item\" onPress={addItem}>＋</IconButton>"
-          ],
+          "description": "Supported icon button target sizes.",
+          "examples": [],
           "members": [],
           "parameters": []
         },
@@ -5060,6 +5077,13 @@
               "callbackParameters": []
             },
             {
+              "name": "size",
+              "type": "IconButtonSize",
+              "optional": true,
+              "description": "Target size of the icon button.",
+              "callbackParameters": []
+            },
+            {
               "name": "theme",
               "type": "ReactNativeTheme",
               "optional": true,
@@ -5079,9 +5103,23 @@
         {
           "packageName": "@qzlcorp/react-native",
           "platform": "native",
+          "name": "IconButton",
+          "kind": "component",
+          "signature": "React.ForwardRefExoticComponent<IconButtonProps & React.RefAttributes<React.ComponentRef<typeof Pressable>>>",
+          "sourcePath": "packages/react-native/src/components/icon-button.tsx",
+          "description": "Renders a compact React Native button whose accessible name comes from `label`.",
+          "examples": [
+            "<IconButton label=\"Add item\" onPress={addItem}>＋</IconButton>"
+          ],
+          "members": [],
+          "parameters": []
+        },
+        {
+          "packageName": "@qzlcorp/react-native",
+          "platform": "native",
           "name": "Input",
           "kind": "component",
-          "signature": "({ error, theme, style, inputStyle, accessibilityHint, ...props }: InputProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ error, theme, style, inputStyle, accessibilityHint, ...props }: InputProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/input.tsx",
           "description": "Renders React Native's text input with themed colors and an error accessibility hint.",
           "examples": [
@@ -5129,7 +5167,7 @@
           "platform": "native",
           "name": "LineChart",
           "kind": "component",
-          "signature": "({ title, labels, series, formatValue, theme, style }: LineChartProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ title, labels, series, formatValue, theme, style }: LineChartProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/line-chart.tsx",
           "description": "Renders one or more time series with React Native SVG and a readable text data summary.",
           "examples": [
@@ -5239,7 +5277,7 @@
           "platform": "native",
           "name": "MetricCard",
           "kind": "component",
-          "signature": "({ label, value, change, trend, comparison, description, theme, style }: MetricCardProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ label, value, change, trend, comparison, description, theme, style }: MetricCardProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/metric-card.tsx",
           "description": "Presents a key metric with optional change, comparison period, and supporting context.",
           "examples": [
@@ -5334,7 +5372,7 @@
           "platform": "native",
           "name": "Badge",
           "kind": "component",
-          "signature": "({ variant, theme, style, ...props }: BadgeProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ variant, theme, style, ...props }: BadgeProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/badge.tsx",
           "description": "Renders a non-interactive badge using a themed React Native `Text` element.",
           "examples": [
@@ -5375,7 +5413,7 @@
           "platform": "native",
           "name": "Select",
           "kind": "component",
-          "signature": "({ label, options, value, onValueChange, placeholder, theme, style }: SelectProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ label, options, value, onValueChange, placeholder, theme, style }: SelectProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/select.tsx",
           "description": "Toggles a React Native list of radio-style choices; it is not a platform picker control.",
           "examples": [
@@ -5492,7 +5530,7 @@
           "platform": "native",
           "name": "Skeleton",
           "kind": "component",
-          "signature": "({ circle, theme, style }: SkeletonProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ circle, theme, style }: SkeletonProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/skeleton.tsx",
           "description": "Renders a static loading placeholder hidden from platform accessibility services.",
           "examples": [
@@ -5540,7 +5578,7 @@
           "platform": "native",
           "name": "Slider",
           "kind": "component",
-          "signature": "({ label, value, onValueChange, onValueCommit, min, max, step, theme, style }: SliderProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ label, value, onValueChange, onValueCommit, min, max, step, theme, style }: SliderProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/slider.tsx",
           "description": "Wraps `@react-native-community/slider`, forwarding value changes and completion callbacks.",
           "examples": [
@@ -5644,7 +5682,7 @@
           "platform": "native",
           "name": "Switch",
           "kind": "component",
-          "signature": "({ checked, onCheckedChange, theme, ...props }: SwitchProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ checked, onCheckedChange, theme, ...props }: SwitchProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/switch.tsx",
           "description": "Wraps React Native's switch with a controlled checked value and themed colors.",
           "examples": [
@@ -5699,7 +5737,7 @@
           "platform": "native",
           "name": "Spinner",
           "kind": "component",
-          "signature": "({ label, size, theme, style }: SpinnerProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ label, size, theme, style }: SpinnerProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/spinner.tsx",
           "description": "Displays React Native's activity indicator with a progressbar accessibility role.",
           "examples": [
@@ -5754,7 +5792,7 @@
           "platform": "native",
           "name": "Tabs",
           "kind": "component",
-          "signature": "({ items, value, onValueChange, theme, style }: TabsProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ items, value, onValueChange, theme, style }: TabsProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/tabs.tsx",
           "description": "Renders React Native pressable tabs and exposes the selected state to accessibility services.",
           "examples": [
@@ -5850,7 +5888,7 @@
           "platform": "native",
           "name": "Textarea",
           "kind": "component",
-          "signature": "({ inputStyle, ...props }: TextareaProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ inputStyle, ...props }: TextareaProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/textarea.tsx",
           "description": "Renders the themed {@link Input} in multiline, top-aligned mode with four displayed lines.",
           "examples": [
@@ -5884,7 +5922,7 @@
           "platform": "native",
           "name": "Tooltip",
           "kind": "component",
-          "signature": "({ content, children, theme, style }: TooltipProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ content, children, theme, style }: TooltipProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/tooltip.tsx",
           "description": "Toggles a text help message from a React Native pressable control; it does not use a hover popup.",
           "examples": [
@@ -5939,7 +5977,7 @@
           "platform": "native",
           "name": "NavigationMenu",
           "kind": "component",
-          "signature": "({ items, label, theme, style }: NavigationMenuProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ items, label, theme, style }: NavigationMenuProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/navigation-menu.tsx",
           "description": "Renders navigation choices as React Native pressable rows; this component does not perform routing.",
           "examples": [
@@ -6028,7 +6066,7 @@
           "platform": "native",
           "name": "Pagination",
           "kind": "component",
-          "signature": "({ page, pageCount, onPageChange, label, theme, style }: PaginationProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ page, pageCount, onPageChange, label, theme, style }: PaginationProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/pagination.tsx",
           "description": "Renders previous/next controls and up to five nearby React Native buttons with selected and disabled accessibility states.",
           "examples": [
@@ -6104,7 +6142,7 @@
           "platform": "native",
           "name": "Progress",
           "kind": "component",
-          "signature": "({ value, min, max, label, theme, style }: ProgressProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ value, min, max, label, theme, style }: ProgressProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/progress.tsx",
           "description": "Displays clamped progress in a React Native view and exposes its range through accessibility values.",
           "examples": [
@@ -6173,7 +6211,7 @@
           "platform": "native",
           "name": "RadioGroup",
           "kind": "component",
-          "signature": "({ label, options, value, onValueChange, theme, style }: RadioGroupProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ label, options, value, onValueChange, theme, style }: RadioGroupProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/radio-group.tsx",
           "description": "Renders React Native radio controls with checked and disabled accessibility states.",
           "examples": [
@@ -6290,7 +6328,7 @@
           "platform": "native",
           "name": "Toast",
           "kind": "component",
-          "signature": "({ title, description, variant, onDismiss, theme, style }: ToastProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ title, description, variant, onDismiss, theme, style }: ToastProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/toast.tsx",
           "description": "Renders a status message; danger uses an alert role and assertive live region.",
           "examples": [
@@ -6359,7 +6397,7 @@
           "platform": "native",
           "name": "MarkdownEditor",
           "kind": "component",
-          "signature": "({ label, value, onValueChange, preview, theme, style, inputStyle, ...props }: MarkdownEditorProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ label, value, onValueChange, preview, theme, style, inputStyle, ...props }: MarkdownEditorProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/markdown-editor.tsx",
           "description": "Provides a controlled multiline React Native editor and an optional parsed-text preview.",
           "examples": [
@@ -6442,7 +6480,7 @@
           "platform": "native",
           "name": "Divider",
           "kind": "component",
-          "signature": "({ orientation, decorative, theme, style }: DividerProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ orientation, decorative, theme, style }: DividerProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/catalog-extensions.tsx",
           "description": "Renders a themed line and exposes it with the separator accessibility role unless decorative.",
           "examples": [
@@ -6456,7 +6494,7 @@
           "platform": "native",
           "name": "HelperText",
           "kind": "component",
-          "signature": "({ children, error, theme, style }: HelperTextProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ children, error, theme, style }: HelperTextProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/catalog-extensions.tsx",
           "description": "Displays supporting text; error messages use a polite accessibility live region.",
           "examples": [
@@ -6470,7 +6508,7 @@
           "platform": "native",
           "name": "Indicator",
           "kind": "component",
-          "signature": "({ label, status, theme, style }: IndicatorProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ label, status, theme, style }: IndicatorProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/catalog-extensions.tsx",
           "description": "Pairs a status-colored marker with text; the marker itself is hidden from accessibility.",
           "examples": [
@@ -6484,7 +6522,7 @@
           "platform": "native",
           "name": "Tag",
           "kind": "component",
-          "signature": "({ children, onRemove, removeLabel, variant, theme, style }: TagProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ children, onRemove, removeLabel, variant, theme, style }: TagProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/catalog-extensions.tsx",
           "description": "Displays a compact status tag with an optional React Native remove button.",
           "examples": [
@@ -6498,7 +6536,7 @@
           "platform": "native",
           "name": "Typography",
           "kind": "component",
-          "signature": "({ variant, theme, accessibilityRole, style, ...props }: TypographyProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ variant, theme, accessibilityRole, style, ...props }: TypographyProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/catalog-extensions.tsx",
           "description": "Applies a named type scale; heading variants default to the header accessibility role.",
           "examples": [
@@ -6512,7 +6550,7 @@
           "platform": "native",
           "name": "Pips",
           "kind": "component",
-          "signature": "({ count, index, onIndexChange, label, theme, style }: PipsProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ count, index, onIndexChange, label, theme, style }: PipsProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/catalog-extensions.tsx",
           "description": "Renders React Native button pips, or disabled visual pips when no change callback is supplied.",
           "examples": [
@@ -6526,7 +6564,7 @@
           "platform": "native",
           "name": "Carousel",
           "kind": "component",
-          "signature": "({ slides, index, defaultIndex, label, previousLabel, nextLabel, onIndexChange, navigation, pagination, navigationPlacement, loop, renderNavigation, renderPagination, theme, style }: CarouselProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ slides, index, defaultIndex, label, previousLabel, nextLabel, onIndexChange, navigation, pagination, navigationPlacement, loop, renderNavigation, renderPagination, theme, style }: CarouselProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/catalog-extensions.tsx",
           "description": "Shows one slide with configurable React Native navigation and position indicators.",
           "examples": [
@@ -6542,7 +6580,7 @@
           "platform": "native",
           "name": "SegmentedButtons",
           "kind": "component",
-          "signature": "({ options, value, onValueChange, label, theme, style }: SegmentedButtonsProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ options, value, onValueChange, label, theme, style }: SegmentedButtonsProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/catalog-extensions.tsx",
           "description": "Renders a compact React Native radio group styled as adjoining segmented buttons.",
           "examples": [
@@ -6556,7 +6594,7 @@
           "platform": "native",
           "name": "SelectCard",
           "kind": "component",
-          "signature": "({ options, value, onValueChange, label, theme, style }: SelectCardProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ options, value, onValueChange, label, theme, style }: SelectCardProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/catalog-extensions.tsx",
           "description": "Presents each choice as a React Native radio button with a bordered card layout.",
           "examples": [
@@ -6570,7 +6608,7 @@
           "platform": "native",
           "name": "StarRating",
           "kind": "component",
-          "signature": "({ value, onValueChange, max, label, theme, style }: StarRatingProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ value, onValueChange, max, label, theme, style }: StarRatingProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/catalog-extensions.tsx",
           "description": "Displays an integer star rating; when interactive, each star is a React Native radio button.",
           "examples": [
@@ -6584,7 +6622,7 @@
           "platform": "native",
           "name": "SteppedProgressBar",
           "kind": "component",
-          "signature": "({ steps, activeStep, label, theme, style }: SteppedProgressBarProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ steps, activeStep, label, theme, style }: SteppedProgressBarProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/catalog-extensions.tsx",
           "description": "Shows completed/current segments and step labels without navigation controls.\nIts accessible label defaults to `Progress`.",
           "examples": [
@@ -6598,7 +6636,7 @@
           "platform": "native",
           "name": "Stepper",
           "kind": "component",
-          "signature": "({ steps, activeStep, onStepChange, label, backLabel, continueLabel, theme, style }: StepperProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ steps, activeStep, onStepChange, label, backLabel, continueLabel, theme, style }: StepperProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/catalog-extensions.tsx",
           "description": "Combines a stepped progress display with React Native buttons whose labels are customizable.\nIts default label is `Setup steps`, with ` progress` appended for the progress list.",
           "examples": [
@@ -6612,7 +6650,7 @@
           "platform": "native",
           "name": "FileUploadInput",
           "kind": "component",
-          "signature": "({ label, onPress, selectedFiles, helperText, disabled, theme, style }: FileUploadInputProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ label, onPress, selectedFiles, helperText, disabled, theme, style }: FileUploadInputProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/catalog-extensions.tsx",
           "description": "Renders a React Native button and selected-file labels; it does not open a file picker itself.",
           "examples": [
@@ -6626,7 +6664,7 @@
           "platform": "native",
           "name": "Popover",
           "kind": "component",
-          "signature": "({ trigger, children, label, theme, style }: PopoverProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ trigger, children, label, theme, style }: PopoverProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/catalog-extensions.tsx",
           "description": "Toggles an inline labeled summary panel from a React Native button; it is not a floating modal.",
           "examples": [
@@ -6640,7 +6678,7 @@
           "platform": "native",
           "name": "BottomSheet",
           "kind": "component",
-          "signature": "(props: SheetProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "(props: SheetProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/catalog-extensions.tsx",
           "description": "Presents a slide-animated React Native modal panel attached to the bottom edge.\nThe hardware/back close request and backdrop press call `onOpenChange(false)`.",
           "examples": [
@@ -6654,7 +6692,7 @@
           "platform": "native",
           "name": "SideSheet",
           "kind": "component",
-          "signature": "(props: SheetProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "(props: SheetProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/components/catalog-extensions.tsx",
           "description": "Presents a slide-animated React Native modal panel attached to the right edge.\nThe hardware/back close request and backdrop press call `onOpenChange(false)`.",
           "examples": [
@@ -7759,7 +7797,7 @@
           "platform": "native",
           "name": "QrScanner",
           "kind": "component",
-          "signature": "({ onScan, label, theme, style }: QrScannerProps) => import(\"/Users/qingyirongrong/Work/qzl-design-library/node_modules/.pnpm/@types+react@19.2.0/node_modules/@types/react/jsx-runtime\").JSX.Element",
+          "signature": "({ onScan, label, theme, style }: QrScannerProps) => JSX.Element",
           "sourcePath": "packages/react-native/src/expo/qr-scanner.tsx",
           "description": "Starts Expo Camera only after the user presses the scan button, requesting permission when needed.\nThe React Native camera preview is restricted to QR codes; decoded content is passed to the app without opening it.",
           "examples": [

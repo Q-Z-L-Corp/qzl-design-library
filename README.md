@@ -8,12 +8,12 @@ Official documentation: [design.qz-l.com](https://design.qz-l.com).
 
 - `packages/tokens` — cross-platform design tokens and light/dark themes
 - `packages/core` — platform-neutral helpers and safe Markdown block parsing
-- `packages/react` — 51 Web components and `@qzlcorp/react/styles.css`
-- `packages/react-native` — 48 corresponding React Native components
+- `packages/react` — Web components and `@qzlcorp/react/styles.css`
+- `packages/react-native` — corresponding React Native components
 - `apps/docs` — interactive documentation and component playground
 - `examples/react-native` — Expo example for iOS and Android
 
-Forty-eight components are available for both Web and React Native. The Web catalog also includes `FormField` and a QR scanner, with a separate optional Expo camera entry for React Native. The React Native file-upload component delegates document-picker integration to the host app. Both scanners request camera access only after a deliberate start action and return scanned content without opening it automatically.
+Shared components are available for both Web and React Native. The Web catalog also includes `FormField` and a QR scanner, with a separate optional Expo camera entry for React Native. The React Native file-upload component delegates document-picker integration to the host app. Both scanners request camera access only after a deliberate start action and return scanned content without opening it automatically.
 
 ## Local development
 
@@ -35,6 +35,8 @@ The Expo example includes `expo-camera` with camera-only permission configuratio
 ## Component documentation engine
 
 The docs app discovers components from the Web and React Native package entry points and extracts their TypeScript props, local type definitions, defaults, and literal choices. Each component page includes platform-specific examples, an interactive Web preview, API tables, a status badge, and customization examples. Search covers component APIs and guides (`⌘K`/`Ctrl+K`; `Escape` clears search), and generated examples are type-checked against both packages in the docs test suite.
+
+The docs catalog and displayed component counts are generated from each package's exported components, and package versions come from their manifests.
 
 Regenerate the registry after changing package exports or component APIs:
 
@@ -64,7 +66,7 @@ pnpm add @qzlcorp/react
 pnpm add @qzlcorp/react-native @react-native-community/slider react-native-svg
 ```
 
-For Web, `@qzlcorp/react` supports React 18.3.1 or 19 with a matching React DOM version; import `@qzlcorp/react/styles.css` once in the application entry point (for Next.js, `app/layout.tsx` is a suitable place). Interactive exports declare their client boundaries; static components remain usable from Server Components. `@qzlcorp/react-native` supports React 19 and React Native 0.78 or later, and requires `@react-native-community/slider` and `react-native-svg`. React Native components use platform controls and do not import Web styles. Expo camera scanning is available from `@qzlcorp/react-native/expo/qr-scanner` and requires `expo-camera`; the other React Native components do not depend on Expo. Install `@qzlcorp/tokens` directly only when your application imports its token APIs.
+For Web, `@qzlcorp/react` supports React 18.3.1 or 19 with a matching React DOM version; import `@qzlcorp/react/styles.css` once in the application entry point (for Next.js, `app/layout.tsx` is a suitable place). Its styles are published in Tailwind's `components` layer so Tailwind utilities can override them; use component variants and theme variables for common customization, or use `className` utilities for one-off adjustments. Interactive exports declare their client boundaries; static components remain usable from Server Components. `@qzlcorp/react-native` supports React 19 and React Native 0.78 or later, and requires `@react-native-community/slider` and `react-native-svg`. React Native components use platform controls and do not import Web styles. Expo camera scanning is available from `@qzlcorp/react-native/expo/qr-scanner` and requires `expo-camera`; the other React Native components do not depend on Expo. Install `@qzlcorp/tokens` directly only when your application imports its token APIs.
 
 For a Next.js theme, define variables on the root element using the token helper; per-app overrides can be passed as its second argument:
 

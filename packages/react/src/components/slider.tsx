@@ -39,8 +39,7 @@ export function Slider({ label, value, onValueChange, onValueCommit, className, 
         value={value}
         aria-label={props['aria-label'] ?? label}
         onChange={(event) => onValueChange(event.currentTarget.valueAsNumber)}
-        onMouseUp={(event) => onValueCommit?.(event.currentTarget.valueAsNumber)}
-        onTouchEnd={(event) => onValueCommit?.(event.currentTarget.valueAsNumber)}
+        onPointerUp={(event) => onValueCommit?.(event.currentTarget.valueAsNumber)}
         onKeyUp={(event) => onValueCommit?.(event.currentTarget.valueAsNumber)}
       />
     </label>

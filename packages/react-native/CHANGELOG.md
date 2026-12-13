@@ -1,5 +1,11 @@
 # @qzlcorp/react-native
 
+## Unreleased
+
+### Minor Changes
+
+- Forward refs from `Button` and `IconButton` and add a larger `IconButton` size.
+
 ## 0.4.0
 
 ### Minor Changes

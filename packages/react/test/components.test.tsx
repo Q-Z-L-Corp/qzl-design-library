@@ -1,9 +1,62 @@
 import React from 'react';
+import { readFileSync } from 'node:fs';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { Accordion, Button, Card, DataTable, FormField, getButtonClassName, Input, LinkButton, MarkdownEditor, Pagination, Progress, QrScanner, Tabs, Toast } from '../src/index';
+import { Accordion, Button, Card, DataTable, FormField, getButtonClassName, IconButton, Input, LinkButton, MarkdownEditor, Pagination, Progress, QrScanner, Slider, Tabs, Toast } from '../src/index';
 
 describe('interactive components', () => {
+  it('layers package styles and gates button hover effects to fine pointers', () => {
+    const styles = readFileSync(`${process.cwd()}/src/styles.css`, 'utf8');
+    expect(styles).toMatch(/@layer components\s*\{/);
+    expect(styles).toMatch(/@media \(hover: hover\) and \(pointer: fine\)\s*\{\s*\.qzl-button:hover:not\(:disabled\)/);
+    const hoverStyles = styles.match(/@media \(hover: hover\) and \(pointer: fine\) \{[\s\S]*?^\}/m);
+    expect(hoverStyles).not.toBeNull();
+    expect(styles.replace(hoverStyles?.[0] ?? '', '')).not.toContain(':hover');
+    expect(styles).toMatch(/\.qzl-button:active:not\(:disabled\)/);
+    expect(styles.trimEnd()).toMatch(/\n\}$/);
+  });
+
+  it('forwards refs from Button and IconButton to their native buttons', () => {
+    const buttonRef = React.createRef<HTMLButtonElement>();
+    const iconButtonRef = React.createRef<HTMLButtonElement>();
+    render(
+      <>
+        <Button ref={buttonRef}>Save</Button>
+        <IconButton ref={iconButtonRef} label="Close">×</IconButton>
+      </>
+    );
+
+    expect(buttonRef.current).toBe(screen.getByRole('button', { name: 'Save' }));
+    expect(iconButtonRef.current).toBe(screen.getByRole('button', { name: 'Close' }));
+  });
+
+  it('supports a larger icon button target while retaining the default size', () => {
+    render(
+      <>
+        <IconButton label="Default action">•</IconButton>
+        <IconButton label="Large action" size="lg">•</IconButton>
+      </>
+    );
+    expect(screen.getByRole('button', { name: 'Default action' })).toHaveClass('qzl-icon-button--md');
+    expect(screen.getByRole('button', { name: 'Large action' })).toHaveClass('qzl-icon-button--lg');
+  });
+
+  it('commits slider changes once on pointer release and supports keyboard release', () => {
+    const onValueCommit = vi.fn();
+    render(<Slider label="Volume" value={5} min={0} max={10} onValueChange={() => {}} onValueCommit={onValueCommit} />);
+    const slider = screen.getByRole('slider', { name: 'Volume' });
+
+    fireEvent.pointerUp(slider);
+    expect(onValueCommit).toHaveBeenCalledTimes(1);
+    expect(onValueCommit).toHaveBeenCalledWith(5);
+
+    fireEvent.mouseUp(slider);
+    expect(onValueCommit).toHaveBeenCalledTimes(1);
+
+    fireEvent.keyUp(slider);
+    expect(onValueCommit).toHaveBeenCalledTimes(2);
+  });
+
   it('uses a non-submit button by default and respects disabled state', () => {
     const onClick = vi.fn();
     render(<Button onClick={onClick}>Save</Button>);

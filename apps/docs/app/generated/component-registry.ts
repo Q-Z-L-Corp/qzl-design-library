@@ -52,7 +52,6 @@ export interface ComponentRecord {
 }
 
 export interface ComponentRegistry {
-  generatedAt: string;
   categories: string[];
   packages: {
     web: { name: string; version: string; componentCount: number };
@@ -63,7 +62,6 @@ export interface ComponentRegistry {
 }
 
 export const componentRegistry: ComponentRegistry = {
-  "generatedAt": "2026-12-02T06:26:47.557Z",
   "categories": [
     "Actions",
     "Forms",
@@ -78,12 +76,12 @@ export const componentRegistry: ComponentRegistry = {
   "packages": {
     "web": {
       "name": "@qzlcorp/react",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "componentCount": 51
     },
     "native": {
       "name": "@qzlcorp/react-native",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "componentCount": 48
     },
     "optionalNativeComponents": [
@@ -202,7 +200,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -316,7 +314,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -375,9 +373,31 @@ export const componentRegistry: ComponentRegistry = {
                 "neutral"
               ],
               "relatedTypes": []
+            },
+            {
+              "name": "size",
+              "type": "IconButtonSize | undefined",
+              "optional": true,
+              "required": false,
+              "defaultValue": "'md'",
+              "description": "Target size of the icon button.",
+              "documentedDefault": "'md'",
+              "allowedValues": [
+                "md",
+                "lg"
+              ],
+              "relatedTypes": [
+                {
+                  "name": "IconButtonSize",
+                  "definition": "export type IconButtonSize = 'md' | 'lg';",
+                  "description": "Supported icon button target sizes.",
+                  "examples": [],
+                  "sourcePath": "packages/react/src/components/icon-button.tsx"
+                }
+              ]
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -431,6 +451,28 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             },
             {
+              "name": "size",
+              "type": "IconButtonSize | undefined",
+              "optional": true,
+              "required": false,
+              "defaultValue": "'md'",
+              "description": "Target size of the icon button.",
+              "documentedDefault": "'md'",
+              "allowedValues": [
+                "md",
+                "lg"
+              ],
+              "relatedTypes": [
+                {
+                  "name": "IconButtonSize",
+                  "definition": "export type IconButtonSize = 'md' | 'lg';",
+                  "description": "Supported icon button target sizes.",
+                  "examples": [],
+                  "sourcePath": "packages/react-native/src/components/icon-button.tsx"
+                }
+              ]
+            },
+            {
               "name": "theme",
               "type": "ReactNativeTheme | undefined",
               "optional": true,
@@ -461,7 +503,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -577,7 +619,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         }
       }
     },
@@ -693,7 +735,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -796,7 +838,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -915,7 +957,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         }
       }
     },
@@ -964,7 +1006,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -1034,7 +1076,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -1083,7 +1125,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -1144,7 +1186,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -1193,7 +1235,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -1301,7 +1343,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -1380,7 +1422,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -1502,7 +1544,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -1620,7 +1662,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -1741,7 +1783,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -1790,7 +1832,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -1851,7 +1893,7 @@ export const componentRegistry: ComponentRegistry = {
               ]
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -1900,7 +1942,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -1983,7 +2025,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -2081,7 +2123,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -2178,7 +2220,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -2274,7 +2316,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -2371,7 +2413,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -2467,7 +2509,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -2564,7 +2606,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -2666,7 +2708,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -2755,7 +2797,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -2815,7 +2857,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -2876,7 +2918,7 @@ export const componentRegistry: ComponentRegistry = {
               ]
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -2927,7 +2969,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -2999,7 +3041,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -3051,7 +3093,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -3104,7 +3146,7 @@ export const componentRegistry: ComponentRegistry = {
               ]
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -3175,7 +3217,7 @@ export const componentRegistry: ComponentRegistry = {
               ]
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -3256,7 +3298,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -3335,7 +3377,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -3424,7 +3466,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -3473,7 +3515,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -3532,7 +3574,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -3593,7 +3635,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -3664,7 +3706,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -3749,7 +3791,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -3835,7 +3877,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -3919,7 +3961,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -4013,7 +4055,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -4098,7 +4140,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -4206,7 +4248,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -4278,7 +4320,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -4362,7 +4404,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -4433,7 +4475,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -4483,7 +4525,7 @@ export const componentRegistry: ComponentRegistry = {
               ]
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -4546,7 +4588,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -4619,7 +4661,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -4693,7 +4735,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -4796,7 +4838,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -4884,7 +4926,7 @@ export const componentRegistry: ComponentRegistry = {
               ]
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -4947,7 +4989,7 @@ export const componentRegistry: ComponentRegistry = {
               ]
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -5012,7 +5054,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -5087,7 +5129,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -5322,7 +5364,7 @@ export const componentRegistry: ComponentRegistry = {
               ]
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -5567,7 +5609,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -5632,7 +5674,7 @@ export const componentRegistry: ComponentRegistry = {
               ]
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -5707,7 +5749,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -5772,7 +5814,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -5847,7 +5889,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -5926,7 +5968,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -6015,7 +6057,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -6103,7 +6145,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -6192,7 +6234,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -6299,7 +6341,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -6385,7 +6427,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -6487,7 +6529,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -6590,7 +6632,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -6694,7 +6736,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -6799,7 +6841,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -6876,7 +6918,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -6954,7 +6996,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -7056,7 +7098,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -7159,7 +7201,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -7214,7 +7256,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -7281,7 +7323,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -7382,7 +7424,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -7493,7 +7535,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -7624,7 +7666,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -7765,7 +7807,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -7902,7 +7944,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -8010,7 +8052,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -8097,7 +8139,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -8194,7 +8236,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -8281,7 +8323,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -8378,7 +8420,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -8491,7 +8533,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -8614,7 +8656,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -8696,7 +8738,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "native": {
           "platform": "native",
@@ -8801,7 +8843,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.4.0"
         }
       }
     },
@@ -8869,7 +8911,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0"
+          "version": "0.3.1"
         },
         "nativeOptional": {
           "platform": "native",
@@ -8936,7 +8978,7 @@ export const componentRegistry: ComponentRegistry = {
               "relatedTypes": []
             }
           ],
-          "version": "0.3.0",
+          "version": "0.4.0",
           "dependencies": [
             "expo-camera"
           ]

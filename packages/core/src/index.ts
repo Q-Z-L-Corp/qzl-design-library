@@ -169,7 +169,13 @@ export function mergeClasses(...classes: Array<string | false | null | undefined
  */
 export function getThemeModePreference(): ThemeMode {
   if (typeof window === 'undefined') return 'light';
-  const saved = window.localStorage.getItem('qzl-theme-mode');
+  let saved: string | null = null;
+  try {
+    saved = window.localStorage.getItem('qzl-theme-mode');
+  } catch (error) {
+    if (!(error instanceof DOMException) || error.name !== 'SecurityError') throw error;
+  }
   if (saved === 'light' || saved === 'dark') return saved;
+  if (typeof window.matchMedia !== 'function') return 'light';
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }

@@ -4,6 +4,7 @@
 
 ### Minor Changes
 
+- Forward refs from `Button` and `IconButton`, add a larger `IconButton` size, and layer package styles for Tailwind utility overrides.
 - Add accessible `FormField`, a loading state for `Button`, rich ReactNode tab labels, and explicit Next.js client boundaries for interactive components.
 - Add semantic `LinkButton` navigation and a featured `Card` variant.
 

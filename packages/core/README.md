@@ -12,6 +12,8 @@ pnpm add @qzlcorp/core
 
 The package currently provides bounded numeric values, class-name composition, theme preference helpers, and a safe block parser used by the Markdown editors. The parser returns data structures; render its text fields as text rather than injecting HTML.
 
+`getThemeModePreference()` returns `light` during server rendering, otherwise prefers a valid `qzl-theme-mode` browser-storage value and falls back to the system preference when storage is blocked (or to `light` when `matchMedia` is unavailable).
+
 ## License
 
 MIT

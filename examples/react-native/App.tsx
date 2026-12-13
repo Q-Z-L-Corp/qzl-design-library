@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StatusBar, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import {
   AreaChart,
   Accordion,
@@ -54,6 +54,8 @@ const visitsBySource = [
 ];
 
 export default function App() {
+  const { width } = useWindowDimensions();
+  const isNarrow = width < 380;
   const [theme, setTheme] = useState<ThemeName>('light');
   const [projectName, setProjectName] = useState('');
   const [notifications, setNotifications] = useState(true);
@@ -88,7 +90,7 @@ export default function App() {
     <ThemeProvider theme={colors}>
       <ScrollView contentContainerStyle={[styles.screen, { backgroundColor: colors.background }]}>
       <StatusBar barStyle={theme === 'dark' ? 'light-content' : 'dark-content'} />
-      <View style={styles.header}>
+      <View style={[styles.header, isNarrow && styles.headerNarrow]}>
         <View>
           <Text style={[styles.eyebrow, { color: colors.primary }]}>QZL DESIGN LIBRARY</Text>
           <Text style={[styles.title, { color: colors.text }]}>React Native foundations</Text>
@@ -161,9 +163,9 @@ export default function App() {
         </Card>
         <Card style={styles.card}>
           <Typography variant="heading-2">Performance overview</Typography>
-          <View style={{ flexDirection: 'row', gap: 10 }}>
-            <MetricCard label="Monthly visits" value="24.8k" change="+8.2%" trend="positive" comparison="vs. last month" style={{ flex: 1 }} />
-            <MetricCard label="Conversion rate" value="3.8%" change="+0.6 pp" trend="positive" comparison="vs. last month" style={{ flex: 1 }} />
+          <View style={[styles.metricRow, isNarrow && styles.stackedRow]}>
+            <MetricCard label="Monthly visits" value="24.8k" change="+8.2%" trend="positive" comparison="vs. last month" style={{ flex: isNarrow ? undefined : 1 }} />
+            <MetricCard label="Conversion rate" value="3.8%" change="+0.6 pp" trend="positive" comparison="vs. last month" style={{ flex: isNarrow ? undefined : 1 }} />
           </View>
           <AreaChart title="Visits by source" labels={chartLabels} series={visitsBySource} stacked />
           <LineChart
@@ -223,7 +225,7 @@ export default function App() {
           <Popover trigger="What is this?">
             <Text style={{ color: colors.text }}>Popover content stays near the control that explains it.</Text>
           </Popover>
-          <View style={styles.settingRow}>
+          <View style={[styles.actionRow, isNarrow && styles.stackedRow]}>
             <Button title="Open bottom sheet" variant="secondary" onPress={() => setBottomSheetOpen(true)} />
             <Button title="Open side sheet" variant="secondary" onPress={() => setSideSheetOpen(true)} />
           </View>
@@ -253,6 +255,10 @@ export default function App() {
 const styles = StyleSheet.create({
   screen: { flexGrow: 1, paddingHorizontal: reactNativeTokens.spacing.lg, paddingTop: 64, paddingBottom: 28, gap: reactNativeTokens.spacing.sm },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 25 },
+  headerNarrow: { flexDirection: 'column', alignItems: 'stretch' },
+  metricRow: { flexDirection: 'row', gap: 10 },
+  actionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  stackedRow: { flexDirection: 'column', alignItems: 'stretch' },
   eyebrow: { marginBottom: 6, fontSize: 10, fontWeight: '700', letterSpacing: 1.1 },
   title: { fontSize: 25, fontWeight: '700', letterSpacing: -0.5 },
   card: { gap: 13 },

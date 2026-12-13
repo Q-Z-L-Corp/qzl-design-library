@@ -69,7 +69,7 @@ import { getButtonClassName } from '@qzlcorp/react';
 </Link>
 ```
 
-The 51-component catalog includes actions, form controls, navigation, overlays, notifications, data tables and charts, metric cards, progress and loading states, and content components such as `BottomSheet`, `Carousel`, `FileUploadInput`, `SelectCard`, `Stepper`, and `Typography`. It also includes Markdown editing and an opt-in browser QR scanner. The QR scanner requires a secure browser context, camera access granted by the user, and `BarcodeDetector` support. It returns scanned content to the caller and never navigates automatically.
+The component catalog includes actions, form controls, navigation, overlays, notifications, data tables and charts, metric cards, progress and loading states, and content components such as `BottomSheet`, `Carousel`, `FileUploadInput`, `SelectCard`, `Stepper`, and `Typography`. It also includes Markdown editing and an opt-in browser QR scanner. The QR scanner requires a secure browser context, camera access granted by the user, and `BarcodeDetector` support. It returns scanned content to the caller and never navigates automatically.
 
 Data display includes `DataTable`, `MetricCard`, `BarChart`, `LineChart`, `AreaChart`, and `DonutChart`. `BarChart` supports horizontal or vertical, grouped or stacked series; charts retain readable labels and values alongside their visual marks.
 
@@ -352,6 +352,14 @@ export function MarketingHero() {
 ## Styling and themes
 
 The stylesheet uses semantic CSS variables (`--qzl-*`). Define those variables on an ancestor or use `getThemeCssVariables` from `@qzlcorp/tokens` to obtain theme values. Install `@qzlcorp/tokens` directly when your application imports its APIs.
+
+Styles are wrapped in Tailwind's `components` layer, so Tailwind utility classes passed through `className` can override package styles. For other CSS setups, use the built-in variants and theme variables first; application styles outside a layer can override the package layer.
+
+### Mobile interaction and layout
+
+Web controls use standard browser events such as `onClick` and input change events; the range `Slider` uses pointer events to commit a completed interaction without separate mouse and touch callbacks. Mobile browsers synthesize clicks for taps, so components do not add parallel touch handlers that can fire an action twice. React Native controls use `Pressable` and `onPress`. Hover-only visual states are limited to devices that support fine-pointer hover, while tooltips also appear when their trigger receives focus.
+
+Components work within responsive parent layouts, but not every component automatically changes its layout at phone widths. For example, `DataTable` offers an opt-in `responsive` card layout; consumers should provide fluid containers and choose responsive patterns appropriate to their screen.
 
 ### Form fields
 

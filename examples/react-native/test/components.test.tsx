@@ -51,6 +51,38 @@ import {
 } from '@qzlcorp/react-native';
 
 describe('React Native components', () => {
+  it('forwards refs from Button and IconButton to their pressables', () => {
+    const buttonRef = React.createRef<React.ComponentRef<typeof Pressable>>();
+    const iconButtonRef = React.createRef<React.ComponentRef<typeof Pressable>>();
+    render(
+      <>
+        <Button ref={buttonRef} title="Save" />
+        <IconButton ref={iconButtonRef} label="Close">×</IconButton>
+      </>
+    );
+
+    expect(buttonRef.current).not.toBeNull();
+    expect(iconButtonRef.current).not.toBeNull();
+  });
+
+  it('supports a larger icon button target while retaining the default dimensions', () => {
+    render(
+      <>
+        <IconButton label="Default action">•</IconButton>
+        <IconButton label="Large action" size="lg">•</IconButton>
+      </>
+    );
+
+    expect(StyleSheet.flatten(screen.getByRole('button', { name: 'Default action' }).props.style)).toMatchObject({
+      width: 40,
+      height: 40
+    });
+    expect(StyleSheet.flatten(screen.getByRole('button', { name: 'Large action' }).props.style)).toMatchObject({
+      width: 48,
+      height: 48
+    });
+  });
+
   it('inherits custom semantic colors and numeric tokens while allowing a component override', () => {
     const palette = createReactNativeTheme('dark', { primary: '#965eff' });
     render(

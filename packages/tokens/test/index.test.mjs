@@ -70,3 +70,16 @@ test('semantic status text colors contrast with their theme surfaces', () => {
   assert.equal(qzlTokens.colors.danger, themes.light.danger);
   assert.equal(qzlTokens.colors.info, themes.light.primary);
 });
+
+test('semantic text and emphasis colors meet normal-text contrast on theme surfaces', () => {
+  for (const [mode, theme] of Object.entries(themes)) {
+    for (const foreground of [theme.text, theme.textMuted, theme.textSoft, theme.primary, theme.accent]) {
+      for (const background of [theme.background, theme.backgroundStrong, theme.surface, theme.surfaceMuted]) {
+        assert.ok(
+          contrastRatio(foreground, background) >= 4.5,
+          `${mode} foreground ${foreground} must contrast with ${background} by at least 4.5:1`
+        );
+      }
+    }
+  }
+});

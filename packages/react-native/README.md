@@ -4,7 +4,7 @@ React Native components that use shared design tokens and follow the same intera
 
 Official documentation: [design.qz-l.com](https://design.qz-l.com).
 
-The catalog provides React Native counterparts for the 48 components also available on Web.
+The catalog provides React Native counterparts for shared Web components.
 
 Data display includes `DataTable`, `MetricCard`, `BarChart`, `LineChart`, `AreaChart`, and `DonutChart`. The chart components use `react-native-svg` and retain readable labels and values alongside their visual marks.
 
@@ -32,6 +32,10 @@ const cardPadding = reactNativeTokens.spacing.md;
 ```
 
 `reactNativeTokens` exposes numeric React Native dimensions derived from the shared CSS-pixel spacing, radius, and typography-size tokens. The original `qzlTokens` values remain CSS strings for Web consumers.
+
+### Layout and touch behavior
+
+Interactive controls use native `Pressable`, `TextInput`, and platform events such as `onPress`; applications should not add parallel touch handlers to those controls. Responsiveness is component-specific rather than automatic for every screen layout. Compose controls in flexible containers and use `useWindowDimensions` when a page needs to switch from side-by-side content to a stacked layout at narrow widths.
 
 `FileUploadInput` delegates opening a document picker to the host app through `onPress`; provide the platform picker and pass selected names with `selectedFiles`. This avoids requiring a specific picker library.
 

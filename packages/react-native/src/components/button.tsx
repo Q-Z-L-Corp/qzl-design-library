@@ -27,52 +27,59 @@ export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> 
  * @example
  * <Button title="Save changes" onPress={saveChanges} />
  */
-export function Button({
-  title,
-  variant = 'primary',
-  size = 'md',
-  loading = false,
-  disabled = false,
-  theme,
-  style,
-  textStyle,
-  ...props
-}: ButtonProps) {
-  const colors = useThemeColors(theme);
-  const isDisabled = disabled || loading;
-  const primary = variant === 'primary';
-  const danger = variant === 'danger';
-  const foreground = primary ? colors.primaryForeground : danger ? colors.dangerForeground : variant === 'ghost' ? colors.primary : colors.text;
-  const background = primary ? colors.primary : danger ? colors.danger : variant === 'ghost' ? 'transparent' : colors.surface;
+export const Button: React.ForwardRefExoticComponent<ButtonProps & React.RefAttributes<React.ComponentRef<typeof Pressable>>> =
+  React.forwardRef<React.ComponentRef<typeof Pressable>, ButtonProps>(
+    function Button(
+      {
+        title,
+        variant = 'primary',
+        size = 'md',
+        loading = false,
+        disabled = false,
+        theme,
+        style,
+        textStyle,
+        ...props
+      }: ButtonProps,
+      ref
+    ) {
+      const colors = useThemeColors(theme);
+      const isDisabled = disabled || loading;
+      const primary = variant === 'primary';
+      const danger = variant === 'danger';
+      const foreground = primary ? colors.primaryForeground : danger ? colors.dangerForeground : variant === 'ghost' ? colors.primary : colors.text;
+      const background = primary ? colors.primary : danger ? colors.danger : variant === 'ghost' ? 'transparent' : colors.surface;
 
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled, busy: loading }}
-      disabled={isDisabled}
-      style={({ pressed }) => [
-        {
-          minHeight: size === 'sm' ? 36 : size === 'lg' ? 48 : 44,
-          alignItems: 'center',
-          justifyContent: 'center',
-          paddingHorizontal: size === 'sm' ? 12 : size === 'lg' ? 20 : 16,
-          borderWidth: variant === 'secondary' ? 1 : 0,
-          borderColor: colors.border,
-          borderRadius: 12,
-          backgroundColor: background,
-          opacity: isDisabled ? 0.5 : pressed ? 0.84 : 1
-        },
-        style
-      ]}
-      {...props}
-    >
-      {loading ? (
-        <ActivityIndicator color={foreground} />
-      ) : (
-        <Text style={[{ color: foreground, fontSize: size === 'sm' ? 13 : size === 'lg' ? 15 : 14, fontWeight: '600' }, textStyle]}>
-          {title}
-        </Text>
-      )}
-    </Pressable>
+      return (
+        <Pressable
+          ref={ref}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: isDisabled, busy: loading }}
+          disabled={isDisabled}
+          style={({ pressed }) => [
+            {
+              minHeight: size === 'sm' ? 36 : size === 'lg' ? 48 : 44,
+              alignItems: 'center',
+              justifyContent: 'center',
+              paddingHorizontal: size === 'sm' ? 12 : size === 'lg' ? 20 : 16,
+              borderWidth: variant === 'secondary' ? 1 : 0,
+              borderColor: colors.border,
+              borderRadius: 12,
+              backgroundColor: background,
+              opacity: isDisabled ? 0.5 : pressed ? 0.84 : 1
+            },
+            style
+          ]}
+          {...props}
+        >
+          {loading ? (
+            <ActivityIndicator color={foreground} />
+          ) : (
+            <Text style={[{ color: foreground, fontSize: size === 'sm' ? 13 : size === 'lg' ? 15 : 14, fontWeight: '600' }, textStyle]}>
+              {title}
+            </Text>
+          )}
+        </Pressable>
+      );
+    }
   );
-}

@@ -164,10 +164,16 @@ export default function DocsApp() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [notice, setNotice] = useState('');
   const searchRef = useRef<HTMLInputElement>(null);
+  const mobileMenuRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const storedTheme = window.localStorage.getItem('qzl-theme');
-    if (storedTheme === 'light' || storedTheme === 'dark') setTheme(storedTheme);
+    try {
+      const storedTheme = window.localStorage.getItem('qzl-theme');
+      if (storedTheme === 'light' || storedTheme === 'dark') setTheme(storedTheme);
+    } catch (error) {
+      if (!(error instanceof DOMException) || error.name !== 'SecurityError') throw error;
+      setNotice('Theme preference storage is unavailable in this browser.');
+    }
     setThemeReady(true);
 
     const syncHash = () => {
@@ -186,6 +192,10 @@ export default function DocsApp() {
     };
     syncHash();
     window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, []);
+
+  useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
@@ -198,19 +208,24 @@ export default function DocsApp() {
       }
       if (event.key === 'Escape') {
         setSearch('');
+        if (mobileNavOpen) mobileMenuRef.current?.focus();
         setMobileNavOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      window.removeEventListener('hashchange', syncHash);
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, []);
+  }, [mobileNavOpen]);
 
   useEffect(() => {
     if (!themeReady) return;
-    window.localStorage.setItem('qzl-theme', theme);
+    try {
+      window.localStorage.setItem('qzl-theme', theme);
+    } catch (error) {
+      if (!(error instanceof DOMException) || error.name !== 'SecurityError') throw error;
+      setNotice('Theme preference could not be saved in this browser.');
+    }
   }, [theme, themeReady]);
 
   const visibleNavigation = useMemo(() => {
@@ -321,18 +336,18 @@ export default function DocsApp() {
           <span className="docs-brand__text"><strong>QZL Design</strong><small>Design system</small></span>
         </button>
         <div className="docs-header__right">
-          <span className="docs-version">· 51 Web · 48 React Native</span>
+          <span className="docs-version">· {componentRegistry.packages.web.componentCount} Web · {componentRegistry.packages.native.componentCount} React Native</span>
           <button className="docs-theme-button" type="button" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} aria-pressed={theme === 'dark'}>
             <span aria-hidden="true">{theme === 'light' ? '◐' : '☼'}</span><span>{theme === 'light' ? 'Dark' : 'Light'}</span>
           </button>
-          <button type="button" className="docs-mobile-menu" onClick={() => setMobileNavOpen(!mobileNavOpen)} aria-expanded={mobileNavOpen} aria-label={mobileNavOpen ? 'Close navigation' : 'Open navigation'}>
+          <button ref={mobileMenuRef} type="button" className="docs-mobile-menu" onClick={() => setMobileNavOpen(!mobileNavOpen)} aria-controls="docs-sidebar" aria-expanded={mobileNavOpen} aria-label={mobileNavOpen ? 'Close navigation' : 'Open navigation'}>
             {mobileNavOpen ? 'Close' : 'Menu'}
           </button>
         </div>
       </header>
 
       <div className="docs-layout">
-        <aside className={`docs-sidebar ${mobileNavOpen ? 'docs-sidebar--open' : ''}`}>
+        <aside id="docs-sidebar" className={`docs-sidebar ${mobileNavOpen ? 'docs-sidebar--open' : ''}`}>
           <label className="docs-search">
             <span aria-hidden="true">⌕</span>
             <input ref={searchRef} value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search components & APIs" aria-label="Search documentation" />
@@ -428,7 +443,7 @@ function OverviewPage({ onNavigate }: { onNavigate: (page: DocPage) => void }) {
           <Card className="docs-hero-card docs-hero-card--main">
             <div className="docs-mini-window"><span /><span /><span /><small>qzl.design</small></div>
             <div className="docs-mini-heading"><span>Component library</span><Badge variant="success">API documented</Badge></div>
-            <div className="docs-mini-stat"><strong>51</strong><span>Web components <b>48 React Native</b></span></div>
+            <div className="docs-mini-stat"><strong>{componentRegistry.packages.web.componentCount}</strong><span>Web components <b>{componentRegistry.packages.native.componentCount} React Native</b></span></div>
             <div className="docs-mini-chart"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
             <div className="docs-mini-footer"><span>Shared foundations</span><span>Tokens · Themes</span></div>
           </Card>
@@ -496,14 +511,14 @@ function GettingStarted({ onCopy }: { onCopy: (value: string) => void }) {
       </div>
       <div className="docs-section docs-platform-table">
         <h2>Package map</h2>
-        <div className="docs-package-row"><strong>@qzlcorp/react</strong><span>51 Web components and the package stylesheet</span><Badge variant="success">Web</Badge></div>
-        <div className="docs-package-row"><strong>@qzlcorp/react-native</strong><span>48 React Native components and an optional Expo QR scanner entry</span><Badge variant="success">React Native</Badge></div>
+        <div className="docs-package-row"><strong>@qzlcorp/react</strong><span>{componentRegistry.packages.web.componentCount} Web components and the package stylesheet</span><Badge variant="success">Web</Badge></div>
+        <div className="docs-package-row"><strong>@qzlcorp/react-native</strong><span>{componentRegistry.packages.native.componentCount} React Native components and an optional Expo QR scanner entry</span><Badge variant="success">React Native</Badge></div>
         <div className="docs-package-row"><strong>@qzlcorp/tokens</strong><span>Shared design tokens and light and dark theme values</span><Badge>Supporting package</Badge></div>
         <div className="docs-package-row"><strong>@qzlcorp/core</strong><span>Shared helpers used by the component packages</span><Badge>Supporting package</Badge></div>
       </div>
       <div className="docs-section">
         <h2>Platform differences</h2>
-        <p>Forty-eight components are available for both Web and React Native, with platform-specific implementations and props. The React Native data visualization components use <code>react-native-svg</code>. The Web package also includes a browser QR scanner; React Native camera scanning is a separate optional Expo entry. Both request camera access only after a person starts a scan and return scanned content without opening it automatically. The React Native file-upload component delegates document-picker integration to the host app.</p>
+        <p>Shared components are available for both Web and React Native, with platform-specific implementations and props. The React Native data visualization components use <code>react-native-svg</code>. The Web package also includes a browser QR scanner; React Native camera scanning is a separate optional Expo entry. Both request camera access only after a person starts a scan and return scanned content without opening it automatically. The React Native file-upload component delegates document-picker integration to the host app.</p>
       </div>
     </>
   );

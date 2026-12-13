@@ -11,15 +11,21 @@ const registry = JSON.parse(await readFile(path.join(docsDirectory, 'app/generat
 test('registry covers catalog exports and stays synchronized with package versions', async () => {
   const webPackage = JSON.parse(await readFile(path.join(repositoryRoot, 'packages/react/package.json'), 'utf8'));
   const nativePackage = JSON.parse(await readFile(path.join(repositoryRoot, 'packages/react-native/package.json'), 'utf8'));
-  assert.equal(registry.packages.web.componentCount, 51);
-  assert.equal(registry.packages.native.componentCount, 48);
+  const generatedPublicApi = await readFile(path.join(docsDirectory, 'app/generated/public-api-docs.ts'), 'utf8');
+  assert.equal(registry.packages.web.componentCount, registry.components.filter((component) => component.platforms.web).length);
+  assert.equal(registry.packages.native.componentCount, registry.components.filter((component) => component.platforms.native).length);
+  assert.equal(Object.hasOwn(registry, 'generatedAt'), false);
   assert.equal(registry.packages.web.version, webPackage.version);
   assert.equal(registry.packages.native.version, nativePackage.version);
-  assert.equal(registry.components.filter((component) => component.platforms.web).length, 51);
-  assert.equal(registry.components.filter((component) => component.platforms.native).length, 48);
+  assert.ok(registry.components.some((component) => component.name === 'LinkButton' && component.platforms.web));
+  const docsApp = await readFile(path.join(docsDirectory, 'app/docs-app.tsx'), 'utf8');
+  assert.match(docsApp, /componentRegistry\.packages\.web\.componentCount/);
+  assert.match(docsApp, /componentRegistry\.packages\.native\.componentCount/);
   assert.ok(!registry.components.some((component) => component.name === 'ThemeProvider'));
   assert.deepEqual(registry.packages.optionalNativeComponents, [{ name: 'QrScanner', optionalDependencies: ['expo-camera'] }]);
   assert.ok(registry.components.find((component) => component.name === 'QrScanner').platforms.nativeOptional);
+  assert.doesNotMatch(JSON.stringify(registry), /import\(["'](?:\/|[A-Za-z]:[\\/])/);
+  assert.doesNotMatch(generatedPublicApi, /import\(["'](?:\/|[A-Za-z]:[\\/])/);
 });
 
 test('component records contain platform-specific APIs, examples, and defaults from declarations', () => {

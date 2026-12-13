@@ -18,8 +18,8 @@ test('published package declarations retain source JSDoc for IntelliSense', asyn
     declaration('packages/tokens/dist/index.d.ts')
   ]);
 
-  assert.match(webButton, /\/\*\*[\s\S]*?\*\/\s*export declare function Button/);
-  assert.match(nativeButton, /\/\*\*[\s\S]*?\*\/\s*export declare function Button/);
+  assert.match(webButton, /\/\*\*[\s\S]*?\*\/\s*export declare const Button:/);
+  assert.match(nativeButton, /\/\*\*[\s\S]*?\*\/\s*export declare const Button:/);
   assert.match(core, /\/\*\*[\s\S]*?\*\/\s*export declare function clamp/);
   assert.match(tokens, /\/\*\*[\s\S]*?\*\/\s*export declare const qzlTokens/);
 });
